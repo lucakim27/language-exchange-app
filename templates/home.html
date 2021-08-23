@@ -4,9 +4,50 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Live Language Exchange Chat Website</title>
+    <style>
+      body {
+        background-color: black;
+      }
+      footer {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        background-color: blue;
+        color: white;
+        text-align: center;
+      }
+      select {
+        width: 40%;
+        font-size: 30px;
+        margin-top: 200px;
+        margin-left: 365px;
+      }
+      input {
+        margin-top: 50px;
+        margin-left: 425px;
+        font-size: 30px;
+      }
+      button {
+        margin-top: 50px;
+        margin-left: 500px;
+        width: 20%;
+        font-size: 30px;
+        cursor: pointer;
+      }
+    </style>
 </head>
 <body>
-    <h1>Hello!</h1>
+
+  <select id="languages">
+    <option value="English">English</option>
+    <option value="Korean">Korean</option>
+  </select><br><input type="username" placeholder="Enter your username"><br>
+  <button id="joinButton">Join</button>
+
+  <footer>Live Language Exchange Chat Website</footer>
+
 </body>
+
 </html>
