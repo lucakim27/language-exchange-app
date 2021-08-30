@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,35 +19,39 @@
         text-align: center;
       }
       select {
-        width: 40%;
+        width: 100%;
         font-size: 30px;
-        margin-top: 200px;
-        margin-left: 365px;
       }
       input {
-        margin-top: 50px;
-        margin-left: 425px;
         font-size: 30px;
       }
       button {
-        margin-top: 50px;
-        margin-left: 500px;
-        width: 20%;
+        width: 100%;
         font-size: 30px;
         cursor: pointer;
       }
-    </style>
+      div {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      </style>
 </head>
 <body>
-
-  <select id="languages">
-    <option value="English">English</option>
-    <option value="Korean">Korean</option>
-  </select><br><input type="username" placeholder="Enter your username"><br>
-  <button id="joinButton">Join</button>
-
+  <div>
+    <form action="http://localhost:8080/room">
+      <select id="languages" required>
+        <option value="">Select a language</option>
+        <option value="English">English</option>
+        <option value="Korean">Korean</option>
+      </select><br><br>
+      <input type="username" placeholder="Enter your username" required><br><br>
+      <button type="submit">Join</button>
+    </form>
+  </div>
+  
   <footer>Live Language Exchange Chat Website</footer>
-
+  
 </body>
-
 </html>
