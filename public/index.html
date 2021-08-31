@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Language Exchange Chat Website</title>
+    <style>
+      body {
+        background-color: black;
+      }
+      footer {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        background-color: blue;
+        color: white;
+        text-align: center;
+      }
+      select {
+        width: 100%;
+        font-size: 30px;
+      }
+      input {
+        width: 100%;
+        font-size: 30px;
+      }
+      button {
+        width: 100%;
+        font-size: 30px;
+        cursor: pointer;
+      }
+      div {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      h1 {
+        color: white;
+        font-size: 50px;
+      }
+      </style>
+</head>
+<body>
+  <div>
+    <h1>Fill it out to meet your langauge exchange partner!</h1><br><br>
+    <form action="room.html">
+      <select id="language" name="language" required>
+        <option value="" disabled>Select a language you're interested in!</option>
+        <option value="English">English</option>
+        <option value="Korean">Korean</option>
+      </select><br><br>
+      <input type="text" name="username" id="username" placeholder="Enter your username" required><br><br>
+      <button type="submit">Join</button>
+    </form>
+  </div>
+  <footer>Live Language Exchange Chat Website</footer>
+</body>
+</html>
+
