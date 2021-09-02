@@ -1,9 +1,10 @@
 const express = require('express')
 const path = require('path')
-const app = express()
 const http = require('http')
-const server = http.createServer(app)
 const { Server } = require("socket.io");
+
+const app = express()
+const server = http.createServer(app)
 const io = new Server(server);
 
 
@@ -23,6 +24,11 @@ io.on('connection', socket => {
   // Runs when client disconnects
   socket.on('disconnect', () => {
     io.emit('message', 'A user has left the chat')
+  })
+
+  // Listen for chatMessage
+  socket.on('chatMessage', msg => {
+    io.emit('message', msg)
   })
 })
 

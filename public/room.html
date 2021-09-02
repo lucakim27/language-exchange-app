@@ -13,9 +13,17 @@
             color: white;
             text-align: center;
           }
+          div {
+            color: white;
+          }
         </style>
     </head>
     <body>
+      <form id="chat-form">
+        <input type="text", id="msg", placeholder="Enter message", required, autocomplete="off">
+        <button>Send!</button>
+      </form>
+      <div class="chat-messages"></div>
         <footer>Live Language Exchange Chat Website</footer>
     </body>
     <script
