@@ -35,6 +35,9 @@ chatForm.addEventListener('submit', (e) => {
   // Get message text
   let msg = e.target.elements.msg.value;
 
+  // Clear input?
+  document.getElementById("msg").value = ""
+
   msg = msg.trim();
 
   if (!msg) {
@@ -43,36 +46,35 @@ chatForm.addEventListener('submit', (e) => {
 
   // Emit message to server
   socket.emit('chatMessage', msg);
-
-  // Clear input
-  e.target.elements.msg.value = '';
-  e.target.elements.msg.focus();
 });
 
 // Output message to DOM
 function outputMessage(message) {
+  
+  // div
   const div = document.createElement('div');
   div.classList.add('message');
+
+  // p(consisted of username, time, text) appended to div
   const p = document.createElement('p');
-  p.classList.add('meta');
+  p.classList.add('username&time&text');
   p.innerText = message.username;
-  p.innerHTML += `<span> ${message.time}</span>`;
+  p.innerHTML += `<span> (${message.time})</span>`;
+  p.innerHTML += `<span>: ${message.text}</span>`;
   div.appendChild(p);
-  const para = document.createElement('p');
-  para.classList.add('text');
-  para.innerText = message.text;
-  div.appendChild(para);
+
+  // send to DOM
   document.querySelector('.chat-messages').appendChild(div);
 }
 
 // Add room name to DOM
 function outputRoomName(room) {
-  roomName.innerText = room;
+  roomName.innerText = room + " Room";
 }
 
 // Add users to DOM
 function outputUsers(users) {
-  userList.innerHTML = '';
+  userList.innerHTML = 'Live Users\n';
   users.forEach((user) => {
     const li = document.createElement('li');
     li.innerText = user.username;

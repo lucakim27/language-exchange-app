@@ -16,14 +16,37 @@
           div {
             color: white;
           }
+          /* how to fix the button though user zooms in and out? */
           input {
+            position: fixed;
             width: 50%;
-            font-size: 40px;
+            font-size: 35px;
           }
-          
+          #left-side {
+            margin-left: 7%;
+          }
           #right-side {
-            margin-left: 50%;
+            margin-left: 37%;
             
+          }
+          .chat-messages {
+            font-size: 15px;
+            width: 500px;
+            height: 700px;
+            overflow: hidden; 
+            white-space: nowrap; 
+            text-overflow: ellipsis;
+          } 
+          /* how to make it always reach from top to bottom after user zooms in and out? */
+          #left-side:after {
+            content: "";
+            background-color: blue;
+            position: absolute;
+            width: 5px;
+            height: 850px;
+            top: 10px;
+            left: 20%;
+            display: block;
           }
         </style>
     </head>
