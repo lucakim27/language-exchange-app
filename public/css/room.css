@@ -1,0 +1,52 @@
+body {
+    background-color: black;
+    overflow: hidden;
+}
+footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: blue;
+    color: white;
+    text-align: center;
+}
+div {
+    color: white;
+}
+/* how to fix the button though user zooms in and out? */
+input {
+    width: 120%;
+    font-size: 35px;
+}
+#row {
+    /* equal height of the elements inside */
+    display: flex; 
+}
+#left-side {
+    margin-left: 10%;
+    margin-top: 3%;
+    overflow: auto;
+}
+#left-side:after {
+    content: "";
+    background-color: blue;
+    position: absolute;
+    width: 5px;
+    height: 150%;
+    top: 10px;
+    left: 30%;
+    display: block;
+  }
+#right-side {
+    margin-left: 30%;
+    margin-top: 2%;
+}
+.chat-messages {
+    font-size: 25px;
+    width: 500px;
+    height: 700px;
+    overflow: auto; 
+    white-space: nowrap; 
+    text-overflow: ellipsis;
+}

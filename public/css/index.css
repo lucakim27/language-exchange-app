@@ -1,0 +1,35 @@
+body {
+    background-color: black;
+}
+footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: blue;
+    color: white;
+    text-align: center;
+}
+select {
+    width: 100%;
+    font-size: 30px;
+}
+input {
+    width: 100%;
+    font-size: 30px;
+}
+button {
+    width: 100%;
+    font-size: 30px;
+    cursor: pointer;
+}
+div {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+h1 {
+    color: white;
+    font-size: 50px;
+}

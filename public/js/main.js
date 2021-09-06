@@ -24,7 +24,7 @@ socket.on('message', (message) => {
   console.log(message);
   outputMessage(message);
 
-  // Scroll down
+  // Automatically Chatmsg scrolls down
   chatMessages.scrollTop = chatMessages.scrollHeight;
 });
 
@@ -35,7 +35,7 @@ chatForm.addEventListener('submit', (e) => {
   // Get message text
   let msg = e.target.elements.msg.value;
 
-  // Clear input?
+  // Clear input
   document.getElementById("msg").value = ""
 
   msg = msg.trim();
@@ -81,12 +81,3 @@ function outputUsers(users) {
     userList.appendChild(li);
   });
 }
-
-//Prompt the user before leave chat room
-document.getElementById('leave-btn').addEventListener('click', () => {
-  const leaveRoom = confirm('Are you sure you want to leave the chatroom?');
-  if (leaveRoom) {
-    window.location = '../index.html';
-  } else {
-  }
-});

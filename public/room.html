@@ -1,66 +1,27 @@
+<!DOCTYPE html>
 <html>
     <head>
-        <style>
-          body {
-            background-color: black;
-          }
-          footer {
-            position: fixed;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            background-color: blue;
-            color: white;
-            text-align: center;
-          }
-          div {
-            color: white;
-          }
-          /* how to fix the button though user zooms in and out? */
-          input {
-            position: fixed;
-            width: 50%;
-            font-size: 35px;
-          }
-          #left-side {
-            margin-left: 7%;
-          }
-          #right-side {
-            margin-left: 37%;
-            
-          }
-          .chat-messages {
-            font-size: 15px;
-            width: 500px;
-            height: 700px;
-            overflow: hidden; 
-            white-space: nowrap; 
-            text-overflow: ellipsis;
-          } 
-          /* how to make it always reach from top to bottom after user zooms in and out? */
-          #left-side:after {
-            content: "";
-            background-color: blue;
-            position: absolute;
-            width: 5px;
-            height: 850px;
-            top: 10px;
-            left: 20%;
-            display: block;
-          }
-        </style>
+      <meta charset="UTF-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Language Exchange Live Chat Room</title>
+      <link rel="stylesheet" href="css/room.css">
     </head>
     <body>
+      
+      <div id="row">
 
-      <div id="left-side">
-        <div id="users"></div>
-      </div>
+        <div id="left-side">
+          <div id="users"></div>
+        </div>
+  
+        <div id="right-side">
+          <div class="chat-messages"></div>
+          <form id="chat-form">
+            <input type="text", id="msg", placeholder="Enter message", required, autocomplete="off">
+          </form>
+        </div>
 
-      <div id="right-side">
-        <div class="chat-messages"></div>
-        <form id="chat-form">
-          <input type="text", id="msg", placeholder="Enter message", required, autocomplete="off">
-        </form>
       </div>
 
       <footer id="room-name"></footer>
