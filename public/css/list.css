@@ -1,0 +1,26 @@
+body {
+    background-color: rgb(0, 0, 0);
+}
+footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: blue;
+    color: white;
+    text-align: center;
+}
+#wrapper {
+    text-align: center;
+    position: relative;
+    bottom: 0;
+}
+button {
+    font-size: 30px;
+}
+form {
+    color: white;
+    text-align: center;
+    font-size: 30px;
+    overflow: auto; 
+}

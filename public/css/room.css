@@ -46,7 +46,7 @@ input {
     font-size: 25px;
     width: 500px;
     height: 700px;
-    overflow: auto; 
+    overflow: auto;
     white-space: nowrap; 
     text-overflow: ellipsis;
 }

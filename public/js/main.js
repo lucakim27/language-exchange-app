@@ -67,12 +67,12 @@ function outputMessage(message) {
   document.querySelector('.chat-messages').appendChild(div);
 }
 
-// Add room name to DOM
-function outputRoomName(room) {
+// Add a room name to DOM
+function outputRoomName(room) { 
   roomName.innerText = room + " Room";
 }
 
-// Add users to DOM
+// Add  users to DOM
 function outputUsers(users) {
   userList.innerHTML = 'Live Users\n';
   users.forEach((user) => {
