@@ -21,7 +21,6 @@ socket.on('roomUsers', ({ room, users }) => {
 
 // Message from server
 socket.on('message', (message) => {
-  console.log(message);
   outputMessage(message);
 
   // Automatically Chatmsg scrolls down
@@ -72,7 +71,7 @@ function outputRoomName(room) {
   roomName.innerText = room + " Room";
 }
 
-// Add  users to DOM
+// Add users to DOM
 function outputUsers(users) {
   userList.innerHTML = 'Live Users\n';
   users.forEach((user) => {
