@@ -24,7 +24,7 @@ input {
     display: flex; 
 }
 #left-side {
-    margin-left: 10%;
+    margin-left: 8%;
     margin-top: 3%;
     overflow: auto;
 }
@@ -35,11 +35,11 @@ input {
     width: 5px;
     height: 150%;
     top: 10px;
-    left: 30%;
+    left: 20%;
     display: block;
   }
 #right-side {
-    margin-left: 30%;
+    margin-left: 25%;
     margin-top: 2%;
 }
 .chat-messages {
@@ -49,4 +49,11 @@ input {
     overflow: auto;
     white-space: nowrap; 
     text-overflow: ellipsis;
+}
+#users {
+    width: 400px;
+    height: 700px;
+}
+button {
+    font-size: 35px;
 }

@@ -80,3 +80,10 @@ function outputUsers(users) {
     userList.appendChild(li);
   });
 }
+
+// http://localhost:3000/list.html?room=English&username=Heesu
+function leave(room, username) {
+  console.log(room)
+  console.log(username)
+  window.location = 'http://localhost:3000/list.html?room=' + room + "&username=" + username
+}
