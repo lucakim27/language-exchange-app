@@ -10,22 +10,22 @@ const { userJoin, getCurrentUser, userLeave, getRoomUsers } = require('./utils/u
 const listUpdate = require('./utils/lists')
 
 
-const app = express();
+const app = express()
 const server = http.createServer(app);
-const io = socketio(server);
+const io = socketio(server)
 
 
 // Set static folder
 app.use(express.static(path.join(__dirname, 'public')))
 
-const botName = 'Bot';
+const botName = 'Bot'
 
 // Run when client connects
 io.on('connection', socket => {
   socket.on('joinRoom', ({ username, room }) => {
     const user = userJoin(socket.id, username, room);
 
-    socket.join(user.room);
+    socket.join(user.room)
 
     // Welcome current user
     socket.emit('message', formatMessage(botName, `Welcome to ${room} room!`))
@@ -47,19 +47,24 @@ io.on('connection', socket => {
 
   // Listen for chatMessage
   socket.on('chatMessage', msg => {
-    const user = getCurrentUser(socket.id);
+
+    const user = getCurrentUser(socket.id)
 
     // ??
-    io.to(user.room).emit('message', formatMessage(user.username, msg));
+    io.to(user.room).emit('message', formatMessage(user.username, msg))
   });
 
   // Listen for roomList
-  socket.on('roomList', roomTitle => { 
+  socket.on('roomList', roomTitle => {
+
+    const user = getCurrentUser(socket.id);
+
+    socket.emit('roomList', listUpdate(user.username, user.room, roomTitle))
   })
 
   // Runs when client disconnects
   socket.on('disconnect', () => {
-    const user = userLeave(socket.id);
+    const user = userLeave(socket.id)
 
     if (user) {
       io.to(user.room).emit(
@@ -71,10 +76,10 @@ io.on('connection', socket => {
       io.to(user.room).emit('roomUsers', {
         room: user.room,
         users: getRoomUsers(user.room)
-      });
+      })
     }
-  });
-});
+  })
+})
 
 const PORT = process.env.PORT || 3000;
 

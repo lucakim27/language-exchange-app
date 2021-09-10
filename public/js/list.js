@@ -1,24 +1,23 @@
-const roomList = document.querySelector('#rooms');
+const roomList = document.querySelector('#rooms')
 
 // getting username and room by url
 const { username, room } = Qs.parse(location.search, {
-    ignoreQueryPrefix: true,
-});
+  ignoreQueryPrefix: true,
+})
+
+// go back button onClick function
+function goback() {
+  window.location = '../index.html'
+}
 
 // footer
 document.querySelector('footer').innerHTML = username + " in " + room
 
 const socket = io();
 
-// // roomList from server
-// socket.on('roomList', (roomList) => {
-//     outputRoomList(roomList)
-
-//   // Automatically room list scrolls down
-//   roomList.scrollTop = roomList.scrollHeight;
-// })
 
 // create a room with a button onClick function through popup window
+
 function createRooms() {
   var form = document.getElementById("list")
   var div = document.createElement("div")
@@ -38,12 +37,38 @@ function createRooms() {
   form.appendChild(div)
   form.appendChild(br)
   document.getElementById(roomTitle).style.border = "thick solid #0000FF"
-
+  
   // send to server.js
-  socket.emit('roomList', roomTitle);
+  socket.emit('roomList', roomTitle)
 }
 
-// go back button onClick function
-function goback() {
-  window.location = '../index.html'
+
+// roomList from server
+socket.on('roomList', (roomList) => {
+    outputRoomList(roomList)
+})
+
+// roomList to DOM
+function outputRoomList(roomList) {
+  console.log(roomList)
 }
+
+
+// // Output message to DOM EXAMPLE!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// function outputMessage(message) {
+  
+//   // div
+//   const div = document.createElement('div');
+//   div.classList.add('message');
+
+//   // p(consisted of username, time, text) appended to div
+//   const p = document.createElement('p');
+//   p.classList.add('username&time&text');
+//   p.innerText = message.username;
+//   p.innerHTML += `<span> (${message.time})</span>`;
+//   p.innerHTML += `<span>: ${message.text}</span>`;
+//   div.appendChild(p);
+
+//   // send to DOM
+//   document.querySelector('.chat-messages').appendChild(div);
+// }
