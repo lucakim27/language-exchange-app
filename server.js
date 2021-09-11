@@ -22,9 +22,12 @@ const botName = 'Bot'
 
 // Run when client connects
 io.on('connection', socket => {
-  socket.on('joinRoom', ({ username, room }) => {
-    const user = userJoin(socket.id, username, room);
 
+  socket.on('joinRoom', ({ username, room }) => {
+
+    const user = userJoin(socket.id, username, room)
+
+    // Joining a room by the language selection
     socket.join(user.room)
 
     // Welcome current user
@@ -42,36 +45,25 @@ io.on('connection', socket => {
     io.to(user.room).emit('roomUsers', {
       room: user.room,
       users: getRoomUsers(user.room)
-    });
-  });
+    })
+  })
 
   // Listen for chatMessage
   socket.on('chatMessage', msg => {
-
     const user = getCurrentUser(socket.id)
-
-    // ??
     io.to(user.room).emit('message', formatMessage(user.username, msg))
-  });
-
-  // Listen for roomList
-  socket.on('roomList', roomTitle => {
-
-    const user = getCurrentUser(socket.id);
-
-    socket.emit('roomList', listUpdate(user.username, user.room, roomTitle))
   })
-
+  
   // Runs when client disconnects
   socket.on('disconnect', () => {
     const user = userLeave(socket.id)
-
+    
     if (user) {
       io.to(user.room).emit(
         'message',
         formatMessage(botName, `${user.username} has left the room`)
-      );
-
+      )
+      
       // Update live users and room info
       io.to(user.room).emit('roomUsers', {
         room: user.room,
@@ -79,7 +71,16 @@ io.on('connection', socket => {
       })
     }
   })
+  
+  // Listen for roomList
+  socket.on('roomList', ({roomTitle, username, room}) => {
+    const user = userJoin(socket.id, username, room);
+    socket.join(user.room)
+    io.to(user.room).emit('roomList', listUpdate(roomTitle, user.username))
+  })
+
 })
+
 
 const PORT = process.env.PORT || 3000;
 
