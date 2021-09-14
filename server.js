@@ -23,7 +23,7 @@ const botName = 'Bot'
 // Run when client connects
 io.on('connection', socket => {
 
-  socket.on('joinRoom', ({ username, room }) => {
+  socket.on('joinRoom', ({ username, room, roomname }) => {
 
     const user = userJoin(socket.id, username, room)
 
@@ -44,7 +44,8 @@ io.on('connection', socket => {
     // Update live users and room info
     io.to(user.room).emit('roomUsers', {
       room: user.room,
-      users: getRoomUsers(user.room)
+      users: getRoomUsers(user.room),
+      roomname: roomname
     })
   })
 
@@ -76,7 +77,7 @@ io.on('connection', socket => {
   socket.on('roomList', ({roomTitle, username, room}) => {
     const user = userJoin(socket.id, username, room);
     socket.join(user.room)
-    io.to(user.room).emit('roomList', listUpdate(roomTitle, user.username))
+    io.to(user.room).emit('roomList', listUpdate(roomTitle, user.username, user.room))
   })
 
 })

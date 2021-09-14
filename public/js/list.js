@@ -43,6 +43,8 @@ function createRooms() {
 
   // send to server.js
   socket.emit('roomList', ({roomTitle, username, room}))
+
+  // creating room limitation
   roomAmount++
 }
 
@@ -53,6 +55,10 @@ socket.on('roomList', ({roomTitle, username, room}) => {
 
   div.appendChild(document.createTextNode("'" + roomTitle + "' by '" + username + "'"))
   div.setAttribute("id", roomTitle)
+  div.addEventListener('click', function (event) {
+    window.location = 'http://localhost:3000/room.html?room=' + room + "&username=" + username + "&roomname=" + roomTitle
+  })
+
   form.appendChild(div)
   form.appendChild(br)
   document.getElementById(roomTitle).style.border = "thick solid #0000FF"

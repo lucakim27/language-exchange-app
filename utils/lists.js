@@ -1,7 +1,8 @@
-function listUpdate(roomTitle, username) {
+function listUpdate(roomTitle, username, room) {
     return {
       roomTitle,
-      username
+      username,
+      room
     };
   }
   
