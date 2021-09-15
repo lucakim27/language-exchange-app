@@ -23,6 +23,8 @@ const botName = 'Bot'
 // Run when client connects
 io.on('connection', socket => {
 
+
+  // Runs when user joins a chat room
   socket.on('joinRoom', ({ username, room, roomname }) => {
 
     const user = userJoin(socket.id, username, room)
@@ -49,12 +51,28 @@ io.on('connection', socket => {
     })
   })
 
+
   // Listen for chatMessage
   socket.on('chatMessage', msg => {
     const user = getCurrentUser(socket.id)
     io.to(user.room).emit('message', formatMessage(user.username, msg))
   })
   
+
+  // Runs when user joins a room list
+  socket.on('joinRoomList', ({roomTitle, username, room}) => {
+    const user = userJoin(socket.id, username, room);
+    socket.join(user.room)
+    io.to(user.room).emit('joinRoomList', listUpdate(roomTitle, user.username, user.room))
+  })
+
+
+  // the room list HTML DOM here
+  socket.on('listDOM', dom => {
+    console.log(dom)
+  })
+  
+
   // Runs when client disconnects
   socket.on('disconnect', () => {
     const user = userLeave(socket.id)
@@ -72,13 +90,7 @@ io.on('connection', socket => {
       })
     }
   })
-  
-  // Listen for roomList
-  socket.on('roomList', ({roomTitle, username, room}) => {
-    const user = userJoin(socket.id, username, room);
-    socket.join(user.room)
-    io.to(user.room).emit('roomList', listUpdate(roomTitle, user.username, user.room))
-  })
+
 
 })
 

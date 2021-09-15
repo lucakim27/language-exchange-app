@@ -82,7 +82,7 @@ function outputUsers(users) {
   })
 }
 
-// Leave button function, why undefined??
+// Leave button function
 function leave() {
   const { username, room } = Qs.parse(location.search, {
     ignoreQueryPrefix: true,

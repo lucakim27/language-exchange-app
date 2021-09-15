@@ -1,7 +1,8 @@
 var roomAmount = 0
-const socket = io();
+const socket = io()
 const roomList = document.querySelector('#rooms')
 var form = document.getElementById("list")
+var local_roomTitle = ""
 
 // getting username and room by url
 const { username, room } = Qs.parse(location.search, {
@@ -16,13 +17,13 @@ function removeRooms() {
   alert("The room has removed.")
   roomAmount--
   // extract except the room the user made, how?
-
+  console.log(local_roomTitle)
   // remove all the things inside in form
   console.log(form.innerHTML)
-  form.innerHTML = "<br>"
-
+  var elem = document.getElementById(local_roomTitle);
+  elem.parentNode.removeChild(elem);
   // then put the extracted one inside
-
+  console.log(form.innerHTML)
 }
 
 // create a room with a button onClick function through popup window
@@ -42,24 +43,32 @@ function createRooms() {
   }
 
   // send to server.js
-  socket.emit('roomList', ({roomTitle, username, room}))
+  socket.emit('joinRoomList', ({roomTitle, username, room}))
 
   // creating room limitation
   roomAmount++
 }
 
 // roomList from server to DOM
-socket.on('roomList', ({roomTitle, username, room}) => {
-  var div = document.createElement("div")
-  var br = document.createElement("br")
+socket.on('joinRoomList', ({roomTitle, username, room}) => {
 
+  local_roomTitle = roomTitle
+
+  // create a div tag which will be a child appending to the form
+  var div = document.createElement("div")
   div.appendChild(document.createTextNode("'" + roomTitle + "' by '" + username + "'"))
   div.setAttribute("id", roomTitle)
-  div.addEventListener('click', function (event) {
-    window.location = 'http://localhost:3000/room.html?room=' + room + "&username=" + username + "&roomname=" + roomTitle
-  })
-
+  div.addEventListener('click', function (event) { window.location = 'http://localhost:3000/room.html?room=' + room + "&username=" + username + "&roomname=" + roomTitle })
   form.appendChild(div)
-  form.appendChild(br)
   document.getElementById(roomTitle).style.border = "thick solid #0000FF"
+
+  // send the form HTML DOM to server
+
+
+  // reset the form HTML DOM
+  form.innerHTML = ""
+
+  // get the form HTML DOM from server
+
+
 })
