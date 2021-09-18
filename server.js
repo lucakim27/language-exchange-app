@@ -7,22 +7,18 @@ const formatMessage = require('./utils/messages')
 // ./utils/users.js
 const { userJoin, getCurrentUser, userLeave, getRoomUsers } = require('./utils/users')
 // ./utils/lists.js
-const listUpdate = require('./utils/lists')
-
+const { listUpdate, roomCreated, getRoomList } = require('./utils/lists')
 
 const app = express()
 const server = http.createServer(app);
 const io = socketio(server)
 
-
 // Set static folder
 app.use(express.static(path.join(__dirname, 'public')))
 
-const botName = 'Bot'
 
 // Run when client connects
 io.on('connection', socket => {
-
 
   // Runs when user joins a chat room
   socket.on('joinRoom', ({ username, room, roomname }) => {
@@ -33,14 +29,14 @@ io.on('connection', socket => {
     socket.join(user.room)
 
     // Welcome current user
-    socket.emit('message', formatMessage(botName, `Welcome to ${room} room!`))
+    socket.emit('message', formatMessage('Bot', `Welcome to ${room} room!`))
 
     // Broadcast when a user connects
     socket.broadcast
       .to(user.room)
       .emit(
         'message',
-        formatMessage(botName, `${user.username} has joined the room`)
+        formatMessage('Bot', `${user.username} has joined the room`)
       );
 
     // Update live users and room info
@@ -49,6 +45,7 @@ io.on('connection', socket => {
       users: getRoomUsers(user.room),
       roomname: roomname
     })
+
   })
 
 
@@ -59,17 +56,45 @@ io.on('connection', socket => {
   })
   
 
-  // Runs when user joins a room list
-  socket.on('joinRoomList', ({roomTitle, username, room}) => {
+  // Runs when user joins a list page
+  socket.on('joinList', ({ username, room }) => {
+
     const user = userJoin(socket.id, username, room);
     socket.join(user.room)
-    io.to(user.room).emit('joinRoomList', listUpdate(roomTitle, user.username, user.room))
+
+    console.log(getRoomList())
+
+    // socket.emit('receiveDOM', getRoomList())
+    io.to(user.room).emit('receiveDOM', getRoomList())
+
   })
 
 
-  // the room list HTML DOM here
-  socket.on('listDOM', dom => {
-    console.log(dom)
+  // Runs when user creates a room
+  socket.on('createRoom', ({roomTitle, username, room}) => {
+
+    const user = userJoin(socket.id, username, room);
+    socket.join(user.room)
+    io.to(user.room).emit('joinRoomList', listUpdate(roomTitle, user.username, user.room))
+
+  })
+
+
+  // the room list HTML DOM
+  socket.on('listDOM', ({ div, username, room }) => {
+
+
+    const user = userJoin(socket.id, username, room);
+    socket.join(user.room)
+
+    // save a room in lists.js
+    roomCreated(div)
+
+    // emit to list.js
+    // socket.emit('receiveDOM', dom.toString())
+    io.to(user.room).emit('receiveDOM', div)
+
+
   })
   
 
@@ -80,7 +105,7 @@ io.on('connection', socket => {
     if (user) {
       io.to(user.room).emit(
         'message',
-        formatMessage(botName, `${user.username} has left the room`)
+        formatMessage('Bot', `${user.username} has left the room`)
       )
       
       // Update live users and room info
