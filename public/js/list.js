@@ -39,18 +39,19 @@ function createRooms() {
 }
 
 // roomList from server to DOM
-socket.on('joinRoomList', ({roomTitle, username, room}) => {
+socket.on('joinRoomList', ({roomTitle, username, room, id}) => {
 
   // create a div tag which will be a child appending to the form
   const div = roomTitle + " by " + username
   console.log(div)
+  console.log(id)
   // var div = document.createElement("div")
   // div.appendChild(document.createTextNode(roomTitle + " by " + username))
   // div.setAttribute("id", roomTitle)
   // div.addEventListener('click', function (event) { window.location = 'http://localhost:3000/room.html?room=' + room + "&username=" + username + "&roomname=" + roomTitle })
 
   // send the form HTML DOM to server
-  socket.emit('listDOM', ({ div, username, room }))
+  socket.emit('listDOM', ({ div, username, room, id }))
     
 })
 

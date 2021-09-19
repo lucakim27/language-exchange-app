@@ -61,11 +61,14 @@ io.on('connection', socket => {
 
     const user = userJoin(socket.id, username, room);
     socket.join(user.room)
+    
 
-    console.log(getRoomList())
+    // error that last one copied at the end!
+    console.log("joinList!! " + getRoomList() + " " + socket.id)
 
     // socket.emit('receiveDOM', getRoomList())
-    io.to(user.room).emit('receiveDOM', getRoomList())
+    io.to(socket.id).emit('receiveDOM', getRoomList())
+
 
   })
 
@@ -75,24 +78,46 @@ io.on('connection', socket => {
 
     const user = userJoin(socket.id, username, room);
     socket.join(user.room)
-    io.to(user.room).emit('joinRoomList', listUpdate(roomTitle, user.username, user.room))
+
+    console.log("CreateRoom!! " + socket.id)
+
+
+    io.to(user.room).emit('joinRoomList', listUpdate(roomTitle, user.username, user.room, socket.id))
 
   })
 
 
-  // the room list HTML DOM
-  socket.on('listDOM', ({ div, username, room }) => {
+  // the room list HTML DOM from client
+  socket.on('listDOM', ({ div, username, room, id }) => {
 
 
     const user = userJoin(socket.id, username, room);
     socket.join(user.room)
 
     // save a room in lists.js
-    roomCreated(div)
+    // this error adds room as much as there user is
 
-    // emit to list.js
-    // socket.emit('receiveDOM', dom.toString())
-    io.to(user.room).emit('receiveDOM', div)
+
+    // problem here because all the users page adding the new user creating room
+
+    console.log("socket.id: " + socket.id)
+    console.log("id: " + id)
+
+
+    if (socket.id == id) {
+      roomCreated(div)
+      console.log("roomAdded!! " + getRoomList() + " " + socket.id)
+    }
+
+
+    
+
+    // Error solved
+    console.log("listDOM!! " + div + " " + socket.id)
+
+
+    // emit to client side
+    io.to(socket.id).emit('receiveDOM', div)
 
 
   })
