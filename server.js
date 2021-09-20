@@ -7,7 +7,7 @@ const formatMessage = require('./utils/messages')
 // ./utils/users.js
 const { userJoin, getCurrentUser, userLeave, getRoomUsers } = require('./utils/users')
 // ./utils/lists.js
-const { listUpdate, roomCreated, getRoomList } = require('./utils/lists')
+const { listUpdate, roomCreated, getRoomList, deleteRoomList } = require('./utils/lists')
 
 const app = express()
 const server = http.createServer(app);
@@ -81,7 +81,6 @@ io.on('connection', socket => {
 
     console.log("CreateRoom!! " + socket.id)
 
-
     io.to(user.room).emit('joinRoomList', listUpdate(roomTitle, user.username, user.room, socket.id))
 
   })
@@ -90,37 +89,51 @@ io.on('connection', socket => {
   // the room list HTML DOM from client
   socket.on('listDOM', ({ div, username, room, id }) => {
 
-
     const user = userJoin(socket.id, username, room);
     socket.join(user.room)
 
-    // save a room in lists.js
-    // this error adds room as much as there user is
-
-
-    // problem here because all the users page adding the new user creating room
-
     console.log("socket.id: " + socket.id)
     console.log("id: " + id)
-
 
     if (socket.id == id) {
       roomCreated(div)
       console.log("roomAdded!! " + getRoomList() + " " + socket.id)
     }
 
-
-    
-
     // Error solved
     console.log("listDOM!! " + div + " " + socket.id)
-
 
     // emit to client side
     io.to(socket.id).emit('receiveDOM', div)
 
+  })
+
+
+  socket.on('removeRooms', username => {
+    console.log("removeRooms!! " + username)
+
+    console.log(getRoomList())
+    // remove the element inside of the array by the username
+    console.log(deleteRoomList(username))
+
+    
+    // find elements that contains username inside
+    for (var i=0; i < getRoomList().length; i++) {
+      console.log(getRoomList()[i])
+      console.log(getRoomList()[i].length)
+      // if getRoomList()[i] contains username then store "i" in new array
+      for (var j=0; j < getRoomList()[i].length; j++) {
+        console.log(getRoomList()[i][j] + getRoomList()[i][j+1] + getRoomList()[i][j+2] + getRoomList()[i][j+3] + getRoomList()[i][j+4])
+      }
+
+
+    }
+
+    // remove index of elements that are in the new array
+
 
   })
+
   
 
   // Runs when client disconnects

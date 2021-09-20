@@ -15,6 +15,10 @@ function roomCreated(htmlElement) {
 
 function getRoomList() {
   return rooms
-} 
+}
+
+function deleteRoomList(username) {
+  return username
+}
   
-module.exports = { listUpdate, roomCreated, getRoomList }
+module.exports = { listUpdate, roomCreated, getRoomList, deleteRoomList }
