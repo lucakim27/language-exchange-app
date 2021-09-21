@@ -1,8 +1,39 @@
-# Language exchange live chat website
-how to open up the website (locally) ?
-1. git clone (git repository link) on terminal
-2. node server.js on terminal
-3. adress to "localhost:3000" on your web browser
+# Title
+- Language Exchange Live Chat Website
 
-etc. how to check "room.html"?
-=> address to "localhost:3000/list.html?room=English&username=user"
+
+## Objective
+- To give a better access of language exchange partners for those who're learning languages.
+
+
+## Features
+- An user enters the username and make a language selection on the main page.
+- The User can creates a room and remove the room on the list page.
+- The user can join the room then chat with people on the caht page.
+
+
+## Libraries or Frameworks
+- socket.io
+- node.js
+
+
+## How to open up the website on terminal
+on the terminal
+```
+git clone https://github.com/lucakim27/Language-Exchange-Live-Chat-Website.git
+```
+on the terminal
+```
+node server.js
+```
+on your browser
+```
+localhost:3000
+```
+
+## The start date
+- 13, Aug, 2021
+
+## Etc
+- Pull requests are very welcomed!
+- Planning on publishing online any time soon!
