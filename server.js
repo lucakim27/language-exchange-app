@@ -7,7 +7,7 @@ const formatMessage = require('./utils/messages')
 // ./utils/users.js
 const { userJoin, getCurrentUser, userLeave, getRoomUsers } = require('./utils/users')
 // ./utils/lists.js
-const { listUpdate, roomCreated, getRoomList, deleteRoomList } = require('./utils/lists')
+const { joinListUser, listUpdate, roomCreated, getRoomList, deleteRoomList, getDictVal } = require('./utils/lists')
 
 const app = express()
 const server = http.createServer(app);
@@ -63,6 +63,9 @@ io.on('connection', socket => {
     socket.join(user.room)
     
 
+    joinListUser(username)
+
+
     // error that last one copied at the end!
     console.log("joinList!! " + getRoomList() + " " + socket.id)
 
@@ -81,6 +84,7 @@ io.on('connection', socket => {
 
     console.log("CreateRoom!! " + socket.id)
 
+
     io.to(user.room).emit('joinRoomList', listUpdate(roomTitle, user.username, user.room, socket.id))
 
   })
@@ -96,8 +100,14 @@ io.on('connection', socket => {
     console.log("id: " + id)
 
     if (socket.id == id) {
-      roomCreated(div)
-      console.log("roomAdded!! " + getRoomList() + " " + socket.id)
+      console.log(getDictVal(username))
+      if (getDictVal(username) > 0) {
+        return 0
+      }
+      else {
+        console.log("roomAdded!! " + getRoomList() + " " + socket.id)
+        console.log(roomCreated(div, username))
+      }
     }
 
     // Error solved
@@ -113,21 +123,21 @@ io.on('connection', socket => {
     console.log("removeRooms!! " + username)
 
     console.log(getRoomList())
-    // remove the element inside of the array by the username
+
     console.log(deleteRoomList(username))
 
     
-    // find elements that contains username inside
-    for (var i=0; i < getRoomList().length; i++) {
-      console.log(getRoomList()[i])
-      console.log(getRoomList()[i].length)
-      // if getRoomList()[i] contains username then store "i" in new array
-      for (var j=0; j < getRoomList()[i].length; j++) {
-        console.log(getRoomList()[i][j] + getRoomList()[i][j+1] + getRoomList()[i][j+2] + getRoomList()[i][j+3] + getRoomList()[i][j+4])
-      }
+    // // find elements that contains username inside
+    // for (var i=0; i < getRoomList().length; i++) {
+    //   console.log(getRoomList()[i])
+    //   console.log(getRoomList()[i].length)
+    //   // if getRoomList()[i] contains username then store "i" in new array
+    //   for (var j=0; j < getRoomList()[i].length; j++) {
+    //     console.log(getRoomList()[i][j] + getRoomList()[i][j+1] + getRoomList()[i][j+2] + getRoomList()[i][j+3] + getRoomList()[i][j+4])
+    //   }
 
 
-    }
+    // }
 
     // remove index of elements that are in the new array
 
