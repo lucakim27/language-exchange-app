@@ -102,6 +102,9 @@ io.on('connection', socket => {
     if (socket.id == id) {
       console.log(getDictVal(username))
       if (getDictVal(username) > 0) {
+
+        io.to(id).emit('overAlert')
+        
         return 0
       }
       else {
@@ -144,7 +147,7 @@ io.on('connection', socket => {
 
   })
 
-  
+
 
   // Runs when client disconnects
   socket.on('disconnect', () => {

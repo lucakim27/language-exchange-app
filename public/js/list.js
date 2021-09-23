@@ -7,7 +7,6 @@ const { username, room } = Qs.parse(location.search, {
   ignoreQueryPrefix: true,
 })
 
-
 // footer
 document.querySelector('footer').innerHTML = username + " in " + room
 
@@ -29,7 +28,6 @@ socket.emit('joinList', ({ username, room }))
 
 // create a room with a button onClick function through popup window
 function createRooms() {
-
 
   // popup window for the room title
   var roomTitle = prompt("Please enter room title", "Room Title")
@@ -99,3 +97,21 @@ socket.on('receiveDOM', div => {
   }
 
 })
+
+
+// Room Limit
+socket.on('overAlert', () => {
+  alert("You can only create one.")
+})
+
+
+// Reloading directs to the home page
+window.onbeforeunload = function() { 
+
+  window.setTimeout(function () { 
+      window.location = 'http://localhost:3000';
+  }, 0)
+
+  // necessary to prevent infinite loop, that kills your browser 
+  window.onbeforeunload = null
+}

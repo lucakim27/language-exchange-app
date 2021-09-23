@@ -89,3 +89,14 @@ function leave() {
   })
   window.location = 'http://localhost:3000/list.html?room=' + room + "&username=" + username
 }
+
+// Reloading directs to the home page
+window.onbeforeunload = function() { 
+
+  window.setTimeout(function () { 
+      window.location = 'http://localhost:3000';
+  }, 0)
+
+  // necessary to prevent infinite loop, that kills your browser 
+  window.onbeforeunload = null
+}
