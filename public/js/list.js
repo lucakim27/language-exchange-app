@@ -10,17 +10,41 @@ const { username, room } = Qs.parse(location.search, {
 // footer
 document.querySelector('footer').innerHTML = username + " in " + room
 
+
+
+
+
+
+
+
+
+
+
 // Remove the room button onClick function
 function removeRooms() {
-  alert("The room has removed.")
-
+  
   // emit the username to the server
   socket.emit('removeRooms', username)
 
-  // emit to the server
-
+  alert("The room has removed.")
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Join List
 socket.emit('joinList', ({ username, room }))

@@ -1,12 +1,9 @@
+// contains "roomTitle / username"
+var rooms = []
 
-const rooms = []
 
-
-var dictOfroomCapability = [
-  // FirstName: "Chris",
-  // "one": 1,
-  // 1: "some value"
-]
+// contains "username: roomNumber"
+var dictOfroomCapability = []
 
 
 function joinListUser(username) {
@@ -19,7 +16,7 @@ function listUpdate(roomTitle, username, room, id) {
 
 function roomCreated(htmlElement, username) {
 
-  dictOfroomCapability[username] = (dictOfroomCapability[username]+1) || 1
+  dictOfroomCapability[username] = (dictOfroomCapability[username] + 1) || 1
 
   rooms.push(htmlElement)
   
@@ -30,15 +27,28 @@ function getRoomList() {
   return rooms
 }
 
+function setRoomList(list) {
+  rooms = list
+}
+
 function deleteRoomList(username) {
 
+  for (var i=0; i < rooms.length; i++) {
+    console.log(rooms[i])
+
+    if (rooms[i].includes(username) == true) {
+      return i
+    }
+
+  }
+
+  // decreament by the delete button
   dictOfroomCapability[username] = (dictOfroomCapability[username]-1)
 
-  return dictOfroomCapability
 }
 
 function getDictVal(username) {
   return dictOfroomCapability[username]
 }
   
-module.exports = { joinListUser, listUpdate, roomCreated, getRoomList, deleteRoomList, getDictVal }
+module.exports = { joinListUser, listUpdate, roomCreated, getRoomList, setRoomList, deleteRoomList, getDictVal }

@@ -7,7 +7,7 @@ const formatMessage = require('./utils/messages')
 // ./utils/users.js
 const { userJoin, getCurrentUser, userLeave, getRoomUsers } = require('./utils/users')
 // ./utils/lists.js
-const { joinListUser, listUpdate, roomCreated, getRoomList, deleteRoomList, getDictVal } = require('./utils/lists')
+const { joinListUser, listUpdate, roomCreated, getRoomList, setRoomList, deleteRoomList, getDictVal } = require('./utils/lists')
 
 const app = express()
 const server = http.createServer(app);
@@ -123,26 +123,28 @@ io.on('connection', socket => {
 
 
   socket.on('removeRooms', username => {
+
+    // Printing username out
     console.log("removeRooms!! " + username)
 
-    console.log(getRoomList())
-
-    console.log(deleteRoomList(username))
-
+    // Printing the user array out
     
-    // // find elements that contains username inside
-    // for (var i=0; i < getRoomList().length; i++) {
-    //   console.log(getRoomList()[i])
-    //   console.log(getRoomList()[i].length)
-    //   // if getRoomList()[i] contains username then store "i" in new array
-    //   for (var j=0; j < getRoomList()[i].length; j++) {
-    //     console.log(getRoomList()[i][j] + getRoomList()[i][j+1] + getRoomList()[i][j+2] + getRoomList()[i][j+3] + getRoomList()[i][j+4])
-    //   }
+    // -1 for the user
+    // console.log(deleteRoomList(username))
 
+    var index = deleteRoomList(username)
 
-    // }
+    console.log(index)
 
-    // remove index of elements that are in the new array
+    var array = []
+
+    array = getRoomList().splice(index, 1)
+
+    console.log(array)
+
+    console.log(setRoomList(getRoomList().splice(index, 1)))
+
+    console.log(getRoomList())
 
 
   })
