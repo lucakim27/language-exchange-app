@@ -3,17 +3,25 @@
     <head>
       <meta charset="UTF-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
       <title>Language Exchange Live Chat Room</title>
       <link rel="stylesheet" href="css/room.css">
     </head>
     <body>
+      <header>head</header>
       
       <div id="row">
 
         <div id="left-side">
+          <fieldset>
+            <div class="some-class">
+              <input type="radio" class="radio"/>
+              <label for="y">Live users</label>
+              <input type="radio" class="radio"/>
+              <label for="z">Your chat</label>
+            </div>
+          </fieldset>
           <div id="users"></div>
-          <button onClick="leave()">Leave</button>
         </div>
    
         <div id="right-side">

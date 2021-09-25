@@ -8,12 +8,10 @@
 
 ## Features
 - An user enters the username and make a language selection on the main page.
-- The User can creates a room and remove the room on the list page.
-- The user can join the room then chat with people on the caht page.
+- The user can join the room then chat with people on the chat page.
 
 ## Images
 ![image](https://raw.githubusercontent.com/lucakim27/Language-Exchange-Live-Chat-Website/main/imgs/main_page.png)
-![image](https://raw.githubusercontent.com/lucakim27/Language-Exchange-Live-Chat-Website/main/imgs/list_page.png)
 ![image](https://raw.githubusercontent.com/lucakim27/Language-Exchange-Live-Chat-Website/main/imgs/chat_page.png)
 
 

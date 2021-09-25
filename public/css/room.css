@@ -13,47 +13,71 @@ footer {
 }
 div {
     color: white;
+    width: 800px;
+    margin: 0 auto;
 }
-/* how to fix the button though user zooms in and out? */
+/* how to fix the button though user zooms in and out?
 input {
-    width: 120%;
+    width: 99%;
     font-size: 35px;
-}
+} */
 #row {
     /* equal height of the elements inside */
     display: flex; 
 }
 #left-side {
-    margin-left: 8%;
-    margin-top: 3%;
+    text-align: center;
+    border: 1px solid blue;
     overflow: auto;
 }
-#left-side:after {
-    content: "";
-    background-color: blue;
-    position: absolute;
-    width: 5px;
-    height: 150%;
-    top: 10px;
-    left: 20%;
-    display: block;
-  }
+
 #right-side {
-    margin-left: 25%;
-    margin-top: 2%;
+    border: 1px solid blue;
 }
 .chat-messages {
-    font-size: 25px;
+    font-size: 18px;
+    color: black;
     width: 500px;
     height: 700px;
     overflow: auto;
     white-space: nowrap; 
     text-overflow: ellipsis;
+    max-width: 100%;
+    overflow-x: hidden;
+    margin-left: 1%;
+    margin-top: -3%;
 }
 #users {
     width: 400px;
     height: 700px;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 button {
     font-size: 35px;
+}
+fieldset {
+    overflow: hidden
+}
+.some-class {
+    margin-left: 5%;
+    float: left;
+    clear: none;
+}
+label {
+    float: left;
+    clear: none;
+    display: block;
+    padding: 0px 1em 0px 8px;
+}
+input[type=radio], input.radio {
+    float: left;
+    clear: none;
+    margin: 2px 0 0 2px;
+}
+#msg {
+    width: 90%;
+    font-size: 20px;
+    margin-left: 4%;
+    margin-top: 3%;
 }

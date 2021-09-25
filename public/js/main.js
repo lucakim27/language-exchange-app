@@ -16,7 +16,7 @@ socket.emit('joinRoom', { username, room, roomname })
 // Get room and users
 socket.on('roomUsers', ({ room, users, roomname }) => {
   console.log(roomname)
-  outputRoomName(room, roomname)
+  outputRoomName(room, username)
   outputUsers(users)
 })
 
@@ -68,13 +68,13 @@ function outputMessage(message) {
 }
 
 // Footer in DOM
-function outputRoomName(room, roomname) {
-  roomName.innerText = roomname + " room in " + room
+function outputRoomName(room, username) {
+  roomName.innerText = username + " in " + room
 }
 
 // Add users to DOM
 function outputUsers(users) {
-  userList.innerHTML = 'Live Users\n'
+  // userList.innerHTML = 'Live Users\n'
   users.forEach((user) => {
     const li = document.createElement('li')
     li.innerText = user.username
@@ -82,13 +82,6 @@ function outputUsers(users) {
   })
 }
 
-// Leave button function
-function leave() {
-  const { username, room } = Qs.parse(location.search, {
-    ignoreQueryPrefix: true,
-  })
-  window.location = 'http://localhost:3000/list.html?room=' + room + "&username=" + username
-}
 
 // Reloading directs to the home page
 window.onbeforeunload = function() { 
@@ -100,3 +93,19 @@ window.onbeforeunload = function() {
   // necessary to prevent infinite loop, that kills your browser 
   window.onbeforeunload = null
 }
+
+$(document).keydown(function(event) {
+  if (event.ctrlKey==true && (event.which == '61' || event.which == '107' || event.which == '173' || event.which == '109'  || event.which == '187'  || event.which == '189'  ) ) {
+          event.preventDefault();
+       }
+      // 107 Num Key  +
+      // 109 Num Key  -
+      // 173 Min Key  hyphen/underscor Hey
+      // 61 Plus key  +/= key
+  });
+  
+  $(window).bind('mousewheel DOMMouseScroll', function (event) {
+         if (event.ctrlKey == true) {
+         event.preventDefault();
+         }
+  });
