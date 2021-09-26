@@ -27,7 +27,7 @@ io.on('connection', socket => {
     socket.join(user.room)
 
     // Welcome current user
-    socket.emit('message', formatMessage('Bot', `Welcome to ${room} room!`))
+    socket.emit('message', formatMessage('Bot', `Welcome to ${room} main square!`))
 
     // Broadcast when a user connects
     socket.broadcast

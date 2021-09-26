@@ -12,15 +12,10 @@ footer {
     text-align: center;
 }
 div {
-    color: white;
+    color: rgb(255, 255, 255);
     width: 800px;
     margin: 0 auto;
 }
-/* how to fix the button though user zooms in and out?
-input {
-    width: 99%;
-    font-size: 35px;
-} */
 #row {
     /* equal height of the elements inside */
     display: flex; 
@@ -28,9 +23,8 @@ input {
 #left-side {
     text-align: center;
     border: 1px solid blue;
-    overflow: auto;
+    overflow: hidden;
 }
-
 #right-side {
     border: 1px solid blue;
 }
@@ -56,8 +50,10 @@ input {
 button {
     font-size: 35px;
 }
-fieldset {
-    overflow: hidden
+.field_set{
+    overflow: hidden;
+    border-color: rgb(0, 0, 0);
+    border-style: solid;
 }
 .some-class {
     margin-left: 5%;
@@ -73,11 +69,16 @@ label {
 input[type=radio], input.radio {
     float: left;
     clear: none;
-    margin: 2px 0 0 2px;
 }
 #msg {
     width: 90%;
     font-size: 20px;
-    margin-left: 4%;
+    margin-left: 4.5%;
     margin-top: 3%;
+}
+div li:hover {
+    background-color: rgb(30, 38, 160);
+    transition: 0.5s;
+    padding-left: 30px;
+    padding-right: 10px;
 }
