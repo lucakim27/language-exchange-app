@@ -75,6 +75,9 @@ function outputRoomName(room, username) {
 // Add users to DOM
 function outputUsers(users) {
   // userList.innerHTML = 'Live Users\n'
+
+  console.log(users)
+
   users.forEach((user) => {
     const li = document.createElement('li')
     li.innerText = user.username
@@ -98,7 +101,7 @@ window.onbeforeunload = function() {
 // radio value change detection
 var radios = document.querySelectorAll('input[type=radio][name="select"]')
 
-function changeHandler(event) {
+function changeHandler(event, users) {
 
   // when user clicks Live users radio button
    if ( this.value === 'Liveusers' ) {
@@ -106,11 +109,9 @@ function changeHandler(event) {
 
     document.getElementById("users").innerHTML = ""
 
-    users.forEach((user) => {
-      const li = document.createElement('li')
-      li.innerText = user.username
-      userList.appendChild(li)
-    })
+    console.log(users)
+
+    socket.emit('onLiveUsers')
 
    }
 
@@ -131,4 +132,17 @@ function changeHandler(event) {
 
 Array.prototype.forEach.call(radios, function(radio) {
    radio.addEventListener('change', changeHandler)
+})
+
+socket.on('DomLiveUsers', value => {
+
+  console.log(value)
+
+  value.forEach((user) => {
+    const li = document.createElement('li')
+    li.innerText = user.username
+    userList.appendChild(li)
+  })
+
+  
 })

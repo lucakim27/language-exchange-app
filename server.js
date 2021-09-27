@@ -54,11 +54,6 @@ io.on('connection', socket => {
   })
   
 
-
-
-
-
-
   // Runs when client disconnects
   socket.on('disconnect', () => {
     const user = userLeave(socket.id)
@@ -75,6 +70,16 @@ io.on('connection', socket => {
         users: getRoomUsers(user.room)
       })
     }
+  })
+
+  // when user clicks Live users radio button
+  socket.on('onLiveUsers', () => {
+    const user = getCurrentUser(socket.id)
+
+    console.log(getRoomUsers(user.room))
+
+    io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
+
   })
 
 
