@@ -107,8 +107,6 @@ function changeHandler(event, users) {
    if ( this.value === 'Liveusers' ) {
     console.log('value', 'Liveusers')
 
-    document.getElementById("users").innerHTML = ""
-
     console.log(users)
 
     socket.emit('onLiveUsers')
@@ -130,19 +128,25 @@ function changeHandler(event, users) {
    }  
 }
 
+
 Array.prototype.forEach.call(radios, function(radio) {
    radio.addEventListener('change', changeHandler)
 })
+
 
 socket.on('DomLiveUsers', value => {
 
   console.log(value)
 
+  document.getElementById("users").innerHTML = ""
+
   value.forEach((user) => {
     const li = document.createElement('li')
+    li.className = user.username
     li.innerText = user.username
     userList.appendChild(li)
   })
 
   
 })
+

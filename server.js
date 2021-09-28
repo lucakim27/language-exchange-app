@@ -35,7 +35,7 @@ io.on('connection', socket => {
       .emit(
         'message',
         formatMessage('Bot', `${user.username} has joined the room`)
-      );
+      )
 
     // Update live users and room info
     io.to(user.room).emit('roomUsers', {
@@ -43,6 +43,9 @@ io.on('connection', socket => {
       users: getRoomUsers(user.room),
       roomname: roomname
     })
+
+    // Update live users DOM inside
+    io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
 
   })
 
@@ -70,6 +73,10 @@ io.on('connection', socket => {
         users: getRoomUsers(user.room)
       })
     }
+
+    // Update live users DOM inside
+    io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
+
   })
 
   // when user clicks Live users radio button
