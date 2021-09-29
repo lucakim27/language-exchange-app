@@ -76,9 +76,13 @@ input[type=radio], input.radio {
     margin-left: 4.5%;
     margin-top: 3%;
 }
-div li:hover {
-    background-color: rgb(30, 38, 160);
+a:hover {
+    background-color: blue;
     transition: 0.5s;
     padding-left: 30px;
     padding-right: 10px;
+}
+a:link {
+    color: white; 
+    text-decoration: none;
 }

@@ -17,7 +17,7 @@ socket.emit('joinRoom', { username, room, roomname })
 socket.on('roomUsers', ({ room, users, roomname }) => {
   console.log(roomname)
   outputRoomName(room, username)
-  outputUsers(users)
+  // outputUsers(users)
 })
 
 // Message from server
@@ -72,18 +72,14 @@ function outputRoomName(room, username) {
   roomName.innerText = username + " in " + room
 }
 
-// Add users to DOM
-function outputUsers(users) {
-  // userList.innerHTML = 'Live Users\n'
-
-  console.log(users)
-
-  users.forEach((user) => {
-    const li = document.createElement('li')
-    li.innerText = user.username
-    userList.appendChild(li)
-  })
-}
+// // Add users to DOM
+// function outputUsers(users) {
+//   // users.forEach((user) => {
+//   //   const a = document.createElement('a')
+//   //   a.innerText = user.username
+//   //   userList.appendChild(a)
+//   // })
+// }
 
 
 // Reloading directs to the home page
@@ -141,12 +137,21 @@ socket.on('DomLiveUsers', value => {
   document.getElementById("users").innerHTML = ""
 
   value.forEach((user) => {
-    const li = document.createElement('li')
-    li.className = user.username
-    li.innerText = user.username
-    userList.appendChild(li)
+    const a = document.createElement('a')
+    const br = document.createElement('br')
+    a.innerText = user.username
+    // a.setAttribute("id", user.username)
+
+    a.setAttribute('href', '#')
+    if(a.addEventListener){
+      a.addEventListener('click', function(){
+         alert('We do not support this yet sorry.')
+      })
+    }
+    
+    userList.appendChild(a)
+    userList.appendChild(br)
   })
 
-  
 })
 
