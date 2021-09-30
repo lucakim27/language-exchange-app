@@ -3,6 +3,9 @@ const chatMessages = document.querySelector('.chat-messages')
 const roomName = document.getElementById('room-name')
 const userList = document.getElementById('users')
 
+// disable input
+document.getElementById("msg").disabled = true
+
 // Get username and room from URL
 const { username, room, roomname } = Qs.parse(location.search, {
   ignoreQueryPrefix: true,
@@ -14,7 +17,7 @@ const socket = io()
 socket.emit('joinRoom', { username, room, roomname })
 
 // Get room and users
-socket.on('roomUsers', ({ room, users, roomname }) => {
+socket.on('roomUsers', ({ room, roomname }) => {
   console.log(roomname)
   outputRoomName(room, username)
   // outputUsers(users)
@@ -105,6 +108,9 @@ function changeHandler(event, users) {
 
     console.log(users)
 
+    // disable input
+    document.getElementById("msg").disabled = true
+
     socket.emit('onLiveUsers')
 
    }
@@ -129,29 +135,61 @@ Array.prototype.forEach.call(radios, function(radio) {
    radio.addEventListener('change', changeHandler)
 })
 
-
 socket.on('DomLiveUsers', value => {
 
-  console.log(value)
-
+  // clear userlist DOM
   document.getElementById("users").innerHTML = ""
 
+  // value looping by user inside
   value.forEach((user) => {
+
+    // creating a tag and br tag as a variable
     const a = document.createElement('a')
     const br = document.createElement('br')
-    a.innerText = user.username
-    // a.setAttribute("id", user.username)
 
+    // a tag innerText is username
+    a.innerText = user.username
+
+    // a tag sets href attribute
     a.setAttribute('href', '#')
+
+    // when user clicks username
     if(a.addEventListener){
       a.addEventListener('click', function(){
-         alert('We do not support this yet sorry.')
+
+        // clear Chat box DOM
+        chatMessages.innerHTML = ""
+
+        // check "yourchat" in radio button
+        $("input[name=select][value=Yourchat]").prop('checked', true)
+
+        // enable input
+        document.getElementById("msg").disabled = false
+
+        // clear userlist DOM
+        document.getElementById("users").innerHTML = ""
+
+        // emit to the server with a.innerText
+        socket.emit('username_click', a.innerText)
+
       })
     }
     
-    userList.appendChild(a)
-    userList.appendChild(br)
+    // shows userlist without myself
+    if (username != user.username) {
+      userList.appendChild(a)
+      userList.appendChild(br)
+    }
+    
+
   })
 
 })
 
+// Message from server when user clicks the username
+socket.on('username_click_bot', (message) => {
+  outputMessage(message)
+
+  // Automatically Chatmsg scrolls down
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+})

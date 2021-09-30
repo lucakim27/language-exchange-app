@@ -27,14 +27,15 @@ io.on('connection', socket => {
     socket.join(user.room)
 
     // Welcome current user
-    socket.emit('message', formatMessage('Bot', `Welcome to ${room} main square!`))
+    socket.emit('message', formatMessage('Bot', `Welcome to ${room} main square.`))
+    socket.emit('message', formatMessage('Bot', `Click the username to start chatting!`))
 
     // Broadcast when a user connects
     socket.broadcast
       .to(user.room)
       .emit(
         'message',
-        formatMessage('Bot', `${user.username} has joined the room`)
+        formatMessage('Bot', `${user.username} has joined.`)
       )
 
     // Update live users and room info
@@ -64,7 +65,7 @@ io.on('connection', socket => {
     if (user) {
       io.to(user.room).emit(
         'message',
-        formatMessage('Bot', `${user.username} has left the room`)
+        formatMessage('Bot', `${user.username} has left.`)
       )
       
       // Update live users and room info
@@ -86,6 +87,16 @@ io.on('connection', socket => {
     console.log(getRoomUsers(user.room))
 
     io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
+
+  })
+
+  socket.on('username_click', clickedUsername => {
+
+    // radio button change to 'Your chat'
+
+
+    // Don't forget to change to emiting on each room
+    socket.emit('username_click_bot', formatMessage('Bot', `Chat with ${clickedUsername} !`))
 
   })
 
