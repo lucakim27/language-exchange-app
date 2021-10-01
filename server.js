@@ -5,7 +5,7 @@ const socketio = require('socket.io')
 // ./utils/messages.js
 const formatMessage = require('./utils/messages')
 // ./utils/users.js
-const { userJoin, getCurrentUser, userLeave, getRoomUsers } = require('./utils/users')
+const { userJoin, getCurrentUser, findUser, userLeave, getRoomUsers, addUsers_pair, returnUsers_pair  } = require('./utils/users')
 
 const app = express()
 const server = http.createServer(app);
@@ -50,14 +50,7 @@ io.on('connection', socket => {
 
   })
 
-
-  // Listen for chatMessage
-  socket.on('chatMessage', msg => {
-    const user = getCurrentUser(socket.id)
-    io.to(user.room).emit('message', formatMessage(user.username, msg))
-  })
   
-
   // Runs when client disconnects
   socket.on('disconnect', () => {
     const user = userLeave(socket.id)
@@ -66,44 +59,76 @@ io.on('connection', socket => {
       io.to(user.room).emit(
         'message',
         formatMessage('Bot', `${user.username} has left.`)
-      )
+        )
+        
+        // Update live users and room info
+        io.to(user.room).emit('roomUsers', {
+          room: user.room,
+          users: getRoomUsers(user.room)
+        })
+      }
       
-      // Update live users and room info
-      io.to(user.room).emit('roomUsers', {
-        room: user.room,
-        users: getRoomUsers(user.room)
-      })
-    }
+      // Update live users DOM inside
+      io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
+      
+    })
+    
+    // when user clicks Live users radio button
+    socket.on('onLiveUsers', () => {
+      const user = getCurrentUser(socket.id)
+      
+      console.log(getRoomUsers(user.room))
+      
+      io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
+      
+    })
+    
+    socket.on('username_click', clickedUsername => {
+      
+      // myself
+      const user1 = getCurrentUser(socket.id)
+      
+      // clicked user by myself (user1)
+      const user2 = findUser(clickedUsername)
+      
+      // sending a bot message "Chat with clickedUsername !"
+      io.to(user1.id).emit('username_click_bot', formatMessage('Bot', `Chat with ${clickedUsername} !`))
+      
+      // io.to(user2.id).emit('username_click_bot', formatMessage('Bot', `${user1.username} has sent you a message!`))
 
-    // Update live users DOM inside
-    io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
+      // Save the log that user1 has clicked user2
+      addUsers_pair([user1.username, user2.username])
 
+      console.log(returnUsers_pair())
+      
+    })
+    
+    
+    // detect if i sent clickeduser a message
+    socket.on('chatMessage', msg => {
+
+      // we just wanna emit to user1 and user2 by their ID.
+
+      const user1 = getCurrentUser(socket.id)
+
+      console.log(user.username)
+
+      // find a paired username using array checking function
+
+
+      // Emit message to user1.id which is myself
+      io.to(user1.id).emit('message', formatMessage(user.username, msg))
+
+      // Emit message to user2.id which is the paired one with myself
+      // io.to(user2.id).emit('message', formatMessage(user.username, msg))
+
+    })
+    
+    
+    
   })
-
-  // when user clicks Live users radio button
-  socket.on('onLiveUsers', () => {
-    const user = getCurrentUser(socket.id)
-
-    console.log(getRoomUsers(user.room))
-
-    io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
-
-  })
-
-  socket.on('username_click', clickedUsername => {
-
-    // radio button change to 'Your chat'
-
-
-    // Don't forget to change to emiting on each room
-    socket.emit('username_click_bot', formatMessage('Bot', `Chat with ${clickedUsername} !`))
-
-  })
-
-
-})
-
-
-const PORT = process.env.PORT || 3000;
-
+  
+  
+  const PORT = process.env.PORT || 3000;
+  
 server.listen(PORT, () => console.log(`Server running on port ${PORT}`))

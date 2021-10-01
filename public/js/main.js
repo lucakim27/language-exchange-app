@@ -11,6 +11,7 @@ const { username, room, roomname } = Qs.parse(location.search, {
   ignoreQueryPrefix: true,
 })
 
+// socket.io variable
 const socket = io()
 
 // Join chatroom
@@ -31,8 +32,10 @@ socket.on('message', (message) => {
   chatMessages.scrollTop = chatMessages.scrollHeight;
 })
 
-// Message submit
+// Detect message from input box DOM then emit to the server
 chatForm.addEventListener('submit', (e) => {
+
+  // ?
   e.preventDefault()
 
   // Get message text
@@ -41,8 +44,10 @@ chatForm.addEventListener('submit', (e) => {
   // Clear input
   document.getElementById("msg").value = ""
 
+  // ?
   msg = msg.trim();
 
+  // empty msg does nothing
   if (!msg) {
     return false
   }
@@ -121,7 +126,6 @@ function changeHandler(event, users) {
 
       alert("We don't support this yet sorry.")
 
-
       document.getElementById("users").innerHTML = ""
 
       
@@ -153,27 +157,6 @@ socket.on('DomLiveUsers', value => {
     // a tag sets href attribute
     a.setAttribute('href', '#')
 
-    // when user clicks username
-    if(a.addEventListener){
-      a.addEventListener('click', function(){
-
-        // clear Chat box DOM
-        chatMessages.innerHTML = ""
-
-        // check "yourchat" in radio button
-        $("input[name=select][value=Yourchat]").prop('checked', true)
-
-        // enable input
-        document.getElementById("msg").disabled = false
-
-        // clear userlist DOM
-        document.getElementById("users").innerHTML = ""
-
-        // emit to the server with a.innerText
-        socket.emit('username_click', a.innerText)
-
-      })
-    }
     
     // shows userlist without myself
     if (username != user.username) {
@@ -181,8 +164,30 @@ socket.on('DomLiveUsers', value => {
       userList.appendChild(br)
     }
     
-
+    // when user clicks username
+    if(a.addEventListener){
+      a.addEventListener('click', function(){
+  
+        // clear Chat box DOM
+        chatMessages.innerHTML = ""
+  
+        // // check "yourchat" in radio button
+        // $("input[name=select][value=Yourchat]").prop('checked', true)
+  
+        // enable input
+        document.getElementById("msg").disabled = false
+  
+        // // clear userlist DOM
+        // document.getElementById("users").innerHTML = ""
+  
+        // emit to the server with a.innerText
+        socket.emit('username_click', a.innerText)
+  
+      })
+    }
+    
   })
+
 
 })
 
