@@ -99,29 +99,37 @@ io.on('connection', socket => {
       // Save the log that user1 has clicked user2
       addUsers_pair([user1.username, user2.username])
 
-      console.log(returnUsers_pair())
       
     })
     
     
-    // detect if i sent clickeduser a message
+    // detect if i sent clicked user a message
     socket.on('chatMessage', msg => {
+      
+   
+      for (var i=0; i < returnUsers_pair().length; i++) {
 
-      // we just wanna emit to user1 and user2 by their ID.
+        const user1 = getCurrentUser(socket.id)
 
-      const user1 = getCurrentUser(socket.id)
+        console.log(returnUsers_pair()[i].includes(user1.username))
+        
+        if (returnUsers_pair()[i].includes(user1.username) == true) {
 
-      console.log(user.username)
+          if (returnUsers_pair()[i][0] == user1.username) {
+            const user2 = findUser(returnUsers_pair()[i][1])
+            io.to(user1.id).emit('message', formatMessage(user1.username, msg))
+            io.to(user2.id).emit('message', formatMessage(user1.username, msg))
+          }
+          else {
+            const user2 = findUser(returnUsers_pair()[i][0])
+            io.to(user1.id).emit('message', formatMessage(user2.username, msg))
+            io.to(user2.id).emit('message', formatMessage(user2.username, msg))
+          }
 
-      // find a paired username using array checking function
+        }
 
-
-      // Emit message to user1.id which is myself
-      io.to(user1.id).emit('message', formatMessage(user.username, msg))
-
-      // Emit message to user2.id which is the paired one with myself
-      // io.to(user2.id).emit('message', formatMessage(user.username, msg))
-
+      }
+    
     })
     
     
