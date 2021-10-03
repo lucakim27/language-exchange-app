@@ -47,6 +47,10 @@ function returnUsers_pair() {
   return users_pair
 }
 
+function check_adundant(users) {
+    return users_pair[0]
+}
+
 
 
 
@@ -57,5 +61,6 @@ module.exports = {
   userLeave,
   getRoomUsers,
   addUsers_pair,
-  returnUsers_pair
+  returnUsers_pair,
+  check_adundant
 }

@@ -4,7 +4,8 @@ const roomName = document.getElementById('room-name')
 const userList = document.getElementById('users')
 
 // disable input
-document.getElementById("msg").disabled = true
+// document.getElementById("msg").disabled = true
+document.getElementById("msg").style.visibility = 'hidden'
 
 // Get username and room from URL
 const { username, room, roomname } = Qs.parse(location.search, {
@@ -109,12 +110,9 @@ function changeHandler(event, users) {
 
   // when user clicks Live users radio button
    if ( this.value === 'Liveusers' ) {
-    console.log('value', 'Liveusers')
 
-    console.log(users)
-
-    // disable input
-    document.getElementById("msg").disabled = true
+    // hidden input
+    document.getElementById("msg").style.visibility = 'hidden'
 
     socket.emit('onLiveUsers')
 
@@ -122,13 +120,12 @@ function changeHandler(event, users) {
 
    // when user clicks Your chat radio button
    else if ( this.value === 'Yourchat' ) {
-      console.log('value', 'Yourchat')
 
       alert("We don't support this yet sorry.")
 
       document.getElementById("users").innerHTML = ""
 
-      
+      socket.emit('onYourChat')
 
 
    }  
@@ -175,7 +172,8 @@ socket.on('DomLiveUsers', value => {
         // $("input[name=select][value=Yourchat]").prop('checked', true)
   
         // enable input
-        document.getElementById("msg").disabled = false
+        // document.getElementById("msg").disabled = false
+        document.getElementById("msg").style.visibility = 'visible'
   
         // // clear userlist DOM
         // document.getElementById("users").innerHTML = ""
