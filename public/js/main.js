@@ -36,7 +36,7 @@ socket.on('message', (message) => {
 // Detect message from input box DOM then emit to the server
 chatForm.addEventListener('submit', (e) => {
 
-  // ?
+  // Prevent enter without content
   e.preventDefault()
 
   // Get message text
@@ -54,7 +54,9 @@ chatForm.addEventListener('submit', (e) => {
   }
 
   // Emit message to server
-  socket.emit('chatMessage', msg)
+  socket.emit('chatMessage', ({ msg, username }) )
+
+  console.log("DETECT!!")
 })
 
 // Output message to DOM
@@ -81,51 +83,43 @@ function outputRoomName(room, username) {
   roomName.innerText = username + " in " + room
 }
 
-// // Add users to DOM
-// function outputUsers(users) {
-//   // users.forEach((user) => {
-//   //   const a = document.createElement('a')
-//   //   a.innerText = user.username
-//   //   userList.appendChild(a)
-//   // })
-// }
-
 
 // Reloading directs to the home page
 window.onbeforeunload = function() { 
 
   window.setTimeout(function () { 
       window.location = 'http://localhost:3000'
-  }, 0)
+    }, 0)
+    
+    // necessary to prevent infinite loop, that kills your browser 
+    window.onbeforeunload = null
+  }
+  
+  
+  // radio value change detection
+  var radios = document.querySelectorAll('input[type=radio][name="select"]')
+  
+  function changeHandler(event, users) {
+    
+    // when user clicks 'Live users' radio button
+    if ( this.value === 'Liveusers' ) {
+      
+      // hidden input
+      document.getElementById("msg").style.visibility = 'hidden'
+      
+      socket.emit('onLiveUsers')
+      
+    }
+    
+    // when user clicks 'Your chat' radio button
+    else if ( this.value === 'Yourchat' ) {
+            
+      // clear userlist DOM
+      userList.innerHTML = ""
 
-  // necessary to prevent infinite loop, that kills your browser 
-  window.onbeforeunload = null
-}
+      socket.emit('onYourChat', username)
 
-
-// radio value change detection
-var radios = document.querySelectorAll('input[type=radio][name="select"]')
-
-function changeHandler(event, users) {
-
-  // when user clicks Live users radio button
-   if ( this.value === 'Liveusers' ) {
-
-    // hidden input
-    document.getElementById("msg").style.visibility = 'hidden'
-
-    socket.emit('onLiveUsers')
-
-   }
-
-   // when user clicks Your chat radio button
-   else if ( this.value === 'Yourchat' ) {
-
-      alert("We don't support this yet sorry.")
-
-      document.getElementById("users").innerHTML = ""
-
-      socket.emit('onYourChat')
+      
 
 
    }  
@@ -139,7 +133,7 @@ Array.prototype.forEach.call(radios, function(radio) {
 socket.on('DomLiveUsers', value => {
 
   // clear userlist DOM
-  document.getElementById("users").innerHTML = ""
+  userList.innerHTML = ""
 
   // value looping by user inside
   value.forEach((user) => {
@@ -156,7 +150,7 @@ socket.on('DomLiveUsers', value => {
 
     
     // shows userlist without myself
-    if (username != user.username) {
+    if (username !== user.username) {
       userList.appendChild(a)
       userList.appendChild(br)
     }
@@ -167,16 +161,9 @@ socket.on('DomLiveUsers', value => {
   
         // clear Chat box DOM
         chatMessages.innerHTML = ""
-  
-        // // check "yourchat" in radio button
-        // $("input[name=select][value=Yourchat]").prop('checked', true)
-  
+    
         // enable input
-        // document.getElementById("msg").disabled = false
         document.getElementById("msg").style.visibility = 'visible'
-  
-        // // clear userlist DOM
-        // document.getElementById("users").innerHTML = ""
   
         // emit to the server with a.innerText
         socket.emit('username_click', a.innerText)
@@ -186,6 +173,29 @@ socket.on('DomLiveUsers', value => {
     
   })
 
+
+})
+
+// Your chat DOM!!
+socket.on("Yourchat", value => {
+
+  // check Your chat in radio button
+  document.getElementById("yourchat").checked = true
+
+  // clear userlist DOM
+  userList.innerHTML = ""
+
+  for (var i=0; i < value.length; i++) {
+    
+    const a = document.createElement('a')
+    const br = document.createElement('br')
+  
+    a.innerText = value[i][0] + " - " + value[i][1]
+  
+    userList.appendChild(a)
+    userList.appendChild(br)
+
+  }
 
 })
 

@@ -78,11 +78,26 @@ io.on('connection', socket => {
 
       const user = getCurrentUser(socket.id)
             
-      io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
+      io.to(user.id).emit('DomLiveUsers', getRoomUsers(user.room))
       
     })
 
-    socket.on('onYourChat', () => {
+    socket.on('onYourChat', username => {
+      console.log(returnUsers_pair())
+
+      console.log(username)
+
+      const user = findUser(username)
+
+
+      // iterate 'returnUsers_pair()' to find out username inside
+      for (var i=0; i < returnUsers_pair().length; i++) {
+        if (returnUsers_pair()[i][0] == username || returnUsers_pair()[i][1] == username) {
+          io.to(user.id).emit('Yourchat', returnUsers_pair())
+        }
+      }
+
+
 
     })
     
@@ -101,19 +116,24 @@ io.on('connection', socket => {
       var adundant = false
 
       for (var i=0; i < returnUsers_pair().length; i++) {
-        if (returnUsers_pair()[i].includes(user1.username) == true) {
+
+        if (returnUsers_pair()[i][0] == user1.username && returnUsers_pair()[i][1] == user2.username) {
           adundant = true
         }
-        if (returnUsers_pair()[i].includes(user2.username) == true) {
+        else if (returnUsers_pair()[i][1] == user1.username && returnUsers_pair()[i][0] == user2.username) {
           adundant = true
         }
+
       }
 
 
-      console.log(adundant)
 
-      if (adundant == false) {
+
+
+      if (adundant === false) {
         addUsers_pair([user1.username, user2.username])
+        io.to(user1.id).emit('Yourchat', returnUsers_pair())
+        // io.to(user2.id).emit('Yourchat', returnUsers_pair())
       }
 
 
@@ -129,30 +149,41 @@ io.on('connection', socket => {
     
     
     // detect if you sent clicked user a message
-    socket.on('chatMessage', msg => {
+    socket.on('chatMessage', ({ msg, username }) => {
 
-      console.log(socket.id)
+      console.log("DETECT!!")
       
       for (var i=0; i < returnUsers_pair().length; i++) {
 
         const user1 = getCurrentUser(socket.id)
 
+        // You should check both people, not just one, thats why it consoles out twice.
+        if (returnUsers_pair()[i].includes(user1.username) === true) {
 
-        console.log(returnUsers_pair())
-        console.log(returnUsers_pair()[i].includes(user1.username))
-        
-        if (returnUsers_pair()[i].includes(user1.username) == true) {
 
           // make it clear between user1 and user2
-          if (returnUsers_pair()[i][0] == user1.username) {
-            const user2 = findUser(returnUsers_pair()[i][1])
-            io.to(user1.id).emit('message', formatMessage(user1.username, msg))
-            io.to(user2.id).emit('message', formatMessage('Bot', `${user1.username} has sent you a message.`))
+          if (returnUsers_pair()[i][0] == username) {
+
+            console.log("IF")
+
+            const user2 = findUser(username)
+            const user3 = findUser(returnUsers_pair()[i][1])
+
+
+            io.to(user2.id).emit('message', formatMessage(username, msg))
+            io.to(user3.id).emit('message', formatMessage(username, msg))
+
           }
-          else {
-            const user2 = findUser(returnUsers_pair()[i][0])
-            io.to(user1.id).emit('message', formatMessage('Bot', `${user2.username} has sent you a message.`))
-            io.to(user2.id).emit('message', formatMessage(user2.username, msg))
+          else if (returnUsers_pair()[i][1] == username) {
+
+            console.log("Else IF")
+
+            const user2 = findUser(username)
+            const user3 = findUser(returnUsers_pair()[i][0])
+
+
+            io.to(user2.id).emit('message', formatMessage(username, msg))
+            io.to(user3.id).emit('message', formatMessage(username, msg))
           }
 
         }
