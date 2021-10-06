@@ -93,7 +93,7 @@ io.on('connection', socket => {
       // iterate 'returnUsers_pair()' to find out username inside
       for (var i=0; i < returnUsers_pair().length; i++) {
         if (returnUsers_pair()[i][0] == username || returnUsers_pair()[i][1] == username) {
-          io.to(user.id).emit('Yourchat', returnUsers_pair())
+          io.to(user.id).emit('YourchatRadioButton', returnUsers_pair())
         }
       }
 
@@ -133,7 +133,6 @@ io.on('connection', socket => {
       if (adundant === false) {
         addUsers_pair([user1.username, user2.username])
         io.to(user1.id).emit('Yourchat', returnUsers_pair())
-        // io.to(user2.id).emit('Yourchat', returnUsers_pair())
       }
 
 
@@ -151,7 +150,6 @@ io.on('connection', socket => {
     // detect if you sent clicked user a message
     socket.on('chatMessage', ({ msg, username }) => {
 
-      console.log("DETECT!!")
       
       for (var i=0; i < returnUsers_pair().length; i++) {
 
@@ -164,7 +162,6 @@ io.on('connection', socket => {
           // make it clear between user1 and user2
           if (returnUsers_pair()[i][0] == username) {
 
-            console.log("IF")
 
             const user2 = findUser(username)
             const user3 = findUser(returnUsers_pair()[i][1])
@@ -176,7 +173,6 @@ io.on('connection', socket => {
           }
           else if (returnUsers_pair()[i][1] == username) {
 
-            console.log("Else IF")
 
             const user2 = findUser(username)
             const user3 = findUser(returnUsers_pair()[i][0])
@@ -190,6 +186,38 @@ io.on('connection', socket => {
 
       }
     
+    })
+
+
+    socket.on('sendMessagetoBoth', value => {
+
+      console.log("YAY")
+      
+      console.log(value)
+
+      // heesu - aa
+      // 0123456789
+      // ban to use "-" in their usernames
+      // find out the index of - then value[0:index-1], value[index+1:value.length]
+      console.log(value.indexOf("-"))
+      console.log(value.substring(0, value.indexOf("-")-1))
+      console.log(value.substring(value.indexOf("-")+2, value.length))
+
+      const user1 = findUser(value.substring(0, value.indexOf("-")-1))
+      const user2 = findUser(value.substring(value.indexOf("-")+2, value.length))
+
+      const user = getCurrentUser(socket.id)
+
+      if(user.username !== user1) {
+        io.to(user.id).emit('username_click_bot', formatMessage('Bot', `Chat with ${user2.username} !`))
+      }
+      else {
+        io.to(user.id).emit('username_click_bot', formatMessage('Bot', `Chat with ${user1.username} !`))
+      }
+
+
+
+
     })
     
     
