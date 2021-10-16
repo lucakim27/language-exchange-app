@@ -5,7 +5,7 @@ const socketio = require('socket.io')
 // ./utils/messages.js
 const formatMessage = require('./utils/messages')
 // ./utils/users.js
-const { userJoin, getCurrentUser, findUser, userLeave, getRoomUsers, addUsers_pair, returnUsers_pair, check_adundant  } = require('./utils/users')
+const { userJoin, getCurrentUser, findUser, userLeave, getRoomUsers  } = require('./utils/users')
 
 const app = express()
 const server = http.createServer(app);
@@ -82,24 +82,6 @@ io.on('connection', socket => {
       
     })
 
-    socket.on('onYourChat', username => {
-      console.log(returnUsers_pair())
-
-      console.log(username)
-
-      const user = findUser(username)
-
-
-      // iterate 'returnUsers_pair()' to find out username inside
-      for (var i=0; i < returnUsers_pair().length; i++) {
-        if (returnUsers_pair()[i][0] == username || returnUsers_pair()[i][1] == username) {
-          io.to(user.id).emit('YourchatRadioButton', returnUsers_pair())
-        }
-      }
-
-
-
-    })
     
     socket.on('username_click', clickedUsername => {
       
@@ -113,79 +95,25 @@ io.on('connection', socket => {
       io.to(user1.id).emit('username_click_bot', formatMessage('Bot', `Chat with ${clickedUsername} !`))
     
 
-      var adundant = false
-
-      for (var i=0; i < returnUsers_pair().length; i++) {
-
-        if (returnUsers_pair()[i][0] == user1.username && returnUsers_pair()[i][1] == user2.username) {
-          adundant = true
-        }
-        else if (returnUsers_pair()[i][1] == user1.username && returnUsers_pair()[i][0] == user2.username) {
-          adundant = true
-        }
-
-      }
-
-
-
-
-
-      if (adundant === false) {
-        addUsers_pair([user1.username, user2.username])
-        io.to(user1.id).emit('Yourchat', returnUsers_pair())
-      }
-
-
-      
-      
-
-      
-
-      console.log(returnUsers_pair())
-      
-
     })
     
     
-    // detect if you sent clicked user a message
-    socket.on('chatMessage', ({ msg, username }) => {
+    // detect if you sent clicked user a message, Msg from the input box and username from the URL
+    socket.on('chatMessage', ({ msg, username, recent_clicked_user }) => {
+      console.log(msg)
+      console.log(username)
+      console.log(recent_clicked_user)
+
+      const user = findUser(username)
+      const clicked_user = findUser(recent_clicked_user)
+
+      console.log(user.id)
+      console.log(clicked_user.id)
+
+      io.to(user.id).emit('Yourchat_users_list', recent_clicked_user)
+      io.to(clicked_user.id).emit('Yourchat_users_list', username)
 
       
-      for (var i=0; i < returnUsers_pair().length; i++) {
-
-        const user1 = getCurrentUser(socket.id)
-
-        // You should check both people, not just one, thats why it consoles out twice.
-        if (returnUsers_pair()[i].includes(user1.username) === true) {
-
-
-          // make it clear between user1 and user2
-          if (returnUsers_pair()[i][0] == username) {
-
-
-            const user2 = findUser(username)
-            const user3 = findUser(returnUsers_pair()[i][1])
-
-
-            io.to(user2.id).emit('message', formatMessage(username, msg))
-            io.to(user3.id).emit('message', formatMessage(username, msg))
-
-          }
-          else if (returnUsers_pair()[i][1] == username) {
-
-
-            const user2 = findUser(username)
-            const user3 = findUser(returnUsers_pair()[i][0])
-
-
-            io.to(user2.id).emit('message', formatMessage(username, msg))
-            io.to(user3.id).emit('message', formatMessage(username, msg))
-          }
-
-        }
-
-      }
-    
     })
 
 

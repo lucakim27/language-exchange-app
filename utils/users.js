@@ -35,23 +35,6 @@ function getRoomUsers(room) {
 }
 
 
-const users_pair = []
-
-
-function addUsers_pair(array) {
-  users_pair.push(array)
-}
-
-
-function returnUsers_pair() {
-  return users_pair
-}
-
-function check_adundant(users) {
-    return users_pair[0]
-}
-
-
 
 
 module.exports = {
@@ -59,8 +42,5 @@ module.exports = {
   getCurrentUser,
   findUser,
   userLeave,
-  getRoomUsers,
-  addUsers_pair,
-  returnUsers_pair,
-  check_adundant
+  getRoomUsers
 }

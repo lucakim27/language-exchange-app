@@ -7,29 +7,16 @@ const userList = document.getElementById('users')
 const inputChat = document.getElementById('msg')
 const socket = io()
 
-
+var recent_clicked_user = ""
+var yourchat_list = []
 // -------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-
-
-// Hide input
+// Hide input at first
 inputChat.style.visibility = 'hidden'
 
 
-
-
-
-
-
-
-
-
 // -------------------------------------------------------------------------------------------------------------------------------------------------
-
-
-
-
 
 
 
@@ -78,45 +65,37 @@ socket.on('DomLiveUsers', value => {
 
 
 // Your chat DOM!!
-socket.on("YourchatRadioButton", value => {
+socket.on("Yourchat_users_list", name => {
+
+  // adundant check
+  if (yourchat_list.includes(name) == false) {
+    yourchat_list.push(name)
+  }
+
   
   // check Your chat in radio button
   document.getElementById("yourchat").checked = true
   
   // clear userlist DOM
   userList.innerHTML = ""
-  
-  for (var i=0; i < value.length; i++) {
-    
+
+  for(var i=0; i < yourchat_list.length; i++) {
+
+    // creating a tag and br tag as a variable
     const a = document.createElement('a')
     const br = document.createElement('br')
-    
-    a.innerText = value[i][0] + " - " + value[i][1]
-    
+  
+    // a tag innerText is username
+    a.innerText = yourchat_list[i]
+  
     // a tag sets href attribute
     a.setAttribute('href', '#')
-    
+    a.setAttribute('class', 'yourchat_a_tag')
+  
     userList.appendChild(a)
     userList.appendChild(br)
-    
-    
-    // when user clicks username in Yourchat Radiobutton
-    if(a.addEventListener){
-      a.addEventListener('click', function(){
-        
-        // clear Chat box DOM
-        chatMessages.innerHTML = ""
-        
-        // enable input
-        document.getElementById("msg").style.visibility = 'visible'
-        
-        // emit for sending messages to both
-        socket.emit('sendMessagetoBoth', a.innerText)
-        
-      })
-    }
-    
   }
+    
   
 })
 
@@ -216,7 +195,7 @@ chatForm.addEventListener('submit', (e) => {
   }
   
   // Emit message to server
-  socket.emit('chatMessage', ({ msg, username }) )
+  socket.emit('chatMessage', ({ msg, username, recent_clicked_user }) )
   
 })
 
@@ -283,16 +262,26 @@ function changeHandler(event, users) {
 
   // when user clicks 'Your chat' radio button
   else if ( this.value === 'Yourchat' ) {
-          
+            
     // clear userlist DOM
     userList.innerHTML = ""
 
-    // hidden input
-    document.getElementById("msg").style.visibility = 'visible'
+    for(var i=0; i < yourchat_list.length; i++) {
 
-    socket.emit('onYourChat', username)
-
+      // creating a tag and br tag as a variable
+      const a = document.createElement('a')
+      const br = document.createElement('br')
     
+      // a tag innerText is username
+      a.innerText = yourchat_list[i]
+    
+      // a tag sets href attribute
+      a.setAttribute('href', '#')
+      a.setAttribute('class', 'yourchat_a_tag')
+    
+      userList.appendChild(a)
+      userList.appendChild(br)
+    }
 
 
   }  
@@ -306,8 +295,12 @@ function changeHandler(event, users) {
 
 
 function outputLiveUsers(value) {
+
   // clear userlist DOM
   userList.innerHTML = ""
+
+  // check Your chat in radio button
+  document.getElementById("liveusers").checked = true
 
   // value looping by user inside
   value.forEach((user) => {
@@ -321,6 +314,7 @@ function outputLiveUsers(value) {
 
     // a tag sets href attribute
     a.setAttribute('href', '#')
+    a.setAttribute('class', 'liveusers_a_tag')
 
     
     // shows userlist without myself
@@ -341,6 +335,8 @@ function outputLiveUsers(value) {
   
         // emit to the server with username
         socket.emit('username_click', a.innerText)
+
+        recent_clicked_user = a.innerText
   
       })
     }
