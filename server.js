@@ -27,16 +27,10 @@ io.on('connection', socket => {
     socket.join(user.room)
 
     // Welcome current user
-    socket.emit('message', formatMessage('Bot', `Welcome to ${room} main square.`))
     socket.emit('message', formatMessage('Bot', `Click the username to start chatting!`))
 
     // Broadcast when a user connects
-    socket.broadcast
-      .to(user.room)
-      .emit(
-        'message',
-        formatMessage('Bot', `${user.username} has joined.`)
-      )
+    socket.broadcast.to(user.room).emit('popupSlide', user.username)
 
     // Update live users and room info
     io.to(user.room).emit('roomUsers', {
@@ -67,8 +61,11 @@ io.on('connection', socket => {
           users: getRoomUsers(user.room)
         })
       }
+
+      // Update your chat user list Dom inside
+      io.to(user.room).emit('Yourchat_users_list_disconnected', user.username)
       
-      // Update live users DOM inside
+      // Update live users list DOM inside
       io.to(user.room).emit('DomLiveUsers', getRoomUsers(user.room))
       
     })

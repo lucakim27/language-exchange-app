@@ -34,6 +34,10 @@ socket.on('roomUsers', ({ room, roomname }) => {
 })  
 
 
+socket.on('popupSlide', (name) => {
+  console.log(name)
+ 
+})
 
 
 
@@ -61,6 +65,16 @@ socket.on('DomLiveUsers', value => {
 })
 
 
+
+// Update your chat user list when user disconnected
+socket.on('Yourchat_users_list_disconnected', name => {
+  if (yourchat_list.includes(name) == true) {
+    const index = yourchat_list.indexOf(name)
+    if (index > -1) {
+      yourchat_list.splice(index, 1)
+    }
+  }
+}) 
 
 
 
@@ -262,7 +276,7 @@ function changeHandler(event, users) {
 
   // when user clicks 'Your chat' radio button
   else if ( this.value === 'Yourchat' ) {
-            
+
     // clear userlist DOM
     userList.innerHTML = ""
 
