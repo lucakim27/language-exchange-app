@@ -7,8 +7,16 @@ const userList = document.getElementById('users')
 const inputChat = document.getElementById('msg')
 const socket = io()
 
+// recent clicked user in live users
 var recent_clicked_user = ""
+
+// your chat, user list
 var yourchat_list = []
+
+// your chat, chat content
+var yourchat_array = []
+
+
 // -------------------------------------------------------------------------------------------------------------------------------------------------
 
 
@@ -36,14 +44,59 @@ socket.on('roomUsers', ({ room, roomname }) => {
 
 socket.on('popupSlide', (name) => {
   console.log(name)
- 
 })
 
 
 
 // Message from server
-socket.on('message', (message) => {
-  outputMessage(message)
+socket.on('message', (msg, userName, recent_clicked_user) => {
+  
+  console.log(yourchat_array.length)
+
+  if (yourchat_array.length == 0) {
+    yourchat_array.push({[userName]: [msg][0], [recent_clicked_user]: ""})
+  }
+  else {
+
+    var check = false
+    var index = 0
+
+    // check if its redundant
+    for(var i=0; i < yourchat_array.length; i++) {
+      console.log(yourchat_array[i][userName])
+      console.log(yourchat_array[i][recent_clicked_user])
+      if (yourchat_array[i][userName] == undefined && yourchat_array[i][recent_clicked_user] == undefined) {
+        console.log("Both are undefined!")
+        check = true
+        index = i
+        break
+      }
+    }
+
+    if (check == true) {
+      console.log("ADUNDANT!")
+      yourchat_array.push({[userName]: [msg][0], [recent_clicked_user]: ""})
+    }
+    else {
+      console.log("YOU SHOULD JUST APPEND VALUES IN IT")
+      // yourchat_array.push({[userName]: [msg][0], [recent_clicked_user]: ""})
+      yourchat_array[index][userName] += "/" + msg
+    }
+
+
+  }
+
+
+  
+
+  
+  console.log(yourchat_array)
+
+  // Display DOM!!
+
+
+
+  // outputMessage(msg, username)
 
   // Automatically Chatmsg scrolls down
   chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -104,7 +157,6 @@ socket.on("Yourchat_users_list", name => {
   
     // a tag sets href attribute
     a.setAttribute('href', '#')
-    a.setAttribute('class', 'yourchat_a_tag')
   
     userList.appendChild(a)
     userList.appendChild(br)
@@ -117,12 +169,11 @@ socket.on("Yourchat_users_list", name => {
 
 
 
-// Message from server when user clicks the username
-socket.on('username_click_bot', (message) => {
-  outputMessage(message)
-  
-  // Automatically Chatmsg scrolls down
-  chatMessages.scrollTop = chatMessages.scrollHeight;
+// Highlight a name of the user that youre talking to
+socket.on('username_click_highlight', (username) => {
+
+
+
 })
 
 
@@ -231,18 +282,22 @@ chatForm.addEventListener('submit', (e) => {
 
 
 
-function outputMessage(message) {
+function outputMessage(msg, username) {
 
   // div
   const div = document.createElement('div')
-  div.classList.add('message')
+  // div.classList.add('message')
 
   // p(consisted of username, time, text) appended to div
   const p = document.createElement('p')
-  p.classList.add('username&time&text')
-  p.innerText = message.username
-  p.innerHTML += `<span> (${message.time})</span>`
-  p.innerHTML += `<span>: ${message.text}</span>`
+  // p.classList.add('username&time&text')
+  // p.innerText = message.username
+  // p.innerHTML += `<span> (${message.time})</span>`
+  // p.innerHTML += `<span>: ${message.text}</span>`
+
+  p.innerText = username + ": " + msg
+
+
   div.appendChild(p)
 
   // send to DOM

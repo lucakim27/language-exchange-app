@@ -26,10 +26,10 @@ io.on('connection', socket => {
     // Joining a room by the language selection
     socket.join(user.room)
 
-    // Welcome current user
-    socket.emit('message', formatMessage('Bot', `Click the username to start chatting!`))
+    // welcome the user
+    
 
-    // Broadcast when a user connects
+    // Broadcast when an user connects
     socket.broadcast.to(user.room).emit('popupSlide', user.username)
 
     // Update live users and room info
@@ -89,7 +89,7 @@ io.on('connection', socket => {
       const user2 = findUser(clickedUsername)
       
       // sending a bot message "Chat with clickedUsername !"
-      io.to(user1.id).emit('username_click_bot', formatMessage('Bot', `Chat with ${clickedUsername} !`))
+      io.to(user1.id).emit('username_click_highlight', clickedUsername)
     
 
     })
@@ -107,10 +107,14 @@ io.on('connection', socket => {
       console.log(user.id)
       console.log(clicked_user.id)
 
+      // put the partner's name who has sent you the message in your chat.
       io.to(user.id).emit('Yourchat_users_list', recent_clicked_user)
       io.to(clicked_user.id).emit('Yourchat_users_list', username)
 
-      
+      // send the msg to the chatbox DOM
+      io.to(user.id).emit('message', msg, username, recent_clicked_user)
+      io.to(clicked_user.id).emit('message', msg, username, recent_clicked_user)
+
     })
 
 
