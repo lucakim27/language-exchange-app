@@ -50,45 +50,35 @@ socket.on('popupSlide', (name) => {
 
 // Message from server
 socket.on('message', (msg, userName, recent_clicked_user) => {
+
+
+
+
+  // yourchat_array.push({[userName]: [msg][0], [recent_clicked_user]: ""})
+
+  // [ [ [1, 2], [1, "first"], [1, "second"], [2, "third"], [2, "fourth"] ], [ [1, 3], [3, "Yo"], [1, "Hey"] ] ]
   
-  console.log(yourchat_array.length)
 
   if (yourchat_array.length == 0) {
-    yourchat_array.push({[userName]: [msg][0], [recent_clicked_user]: ""})
+    alert("FIRST TIME-[userName, recent_clicked_user]")
+    yourchat_array.push([[userName, recent_clicked_user]])
   }
-  else {
 
-    var check = false
-    var index = 0
 
-    // check if its redundant
-    for(var i=0; i < yourchat_array.length; i++) {
-      console.log(yourchat_array[i][userName])
-      console.log(yourchat_array[i][recent_clicked_user])
-      if (yourchat_array[i][userName] == undefined && yourchat_array[i][recent_clicked_user] == undefined) {
-        console.log("Both are undefined!")
-        check = true
-        index = i
-        break
-      }
-    }
+  for (var i=0; i < yourchat_array.length; i++) {
 
-    if (check == true) {
-      console.log("ADUNDANT!")
-      yourchat_array.push({[userName]: [msg][0], [recent_clicked_user]: ""})
+    if (yourchat_array[i][0][0] == userName && yourchat_array[i][0][1] == recent_clicked_user || yourchat_array[i][0][0] == recent_clicked_user && yourchat_array[i][0][1] == userName) {
+      alert("Redundant-[userName, msg]")
+      yourchat_array[i].push([userName, msg])
+      break
     }
     else {
-      console.log("YOU SHOULD JUST APPEND VALUES IN IT")
-      // yourchat_array.push({[userName]: [msg][0], [recent_clicked_user]: ""})
-      yourchat_array[index][userName] += "/" + msg
+      alert("NOT Redundant-[userName, recent_clicked_user]")
+      yourchat_array.push([[userName, recent_clicked_user]])
+      break
     }
 
-
   }
-
-
-  
-
   
   console.log(yourchat_array)
 

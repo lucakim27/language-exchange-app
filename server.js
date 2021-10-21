@@ -50,10 +50,10 @@ io.on('connection', socket => {
     const user = userLeave(socket.id)
     
     if (user) {
-      io.to(user.room).emit(
-        'message',
-        formatMessage('Bot', `${user.username} has left.`)
-        )
+      // io.to(user.room).emit(
+      //   'message',
+      //   formatMessage('Bot', `${user.username} has left.`)
+      //   )
         
         // Update live users and room info
         io.to(user.room).emit('roomUsers', {
@@ -103,9 +103,6 @@ io.on('connection', socket => {
 
       const user = findUser(username)
       const clicked_user = findUser(recent_clicked_user)
-
-      console.log(user.id)
-      console.log(clicked_user.id)
 
       // put the partner's name who has sent you the message in your chat.
       io.to(user.id).emit('Yourchat_users_list', recent_clicked_user)
