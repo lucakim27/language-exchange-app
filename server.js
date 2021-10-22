@@ -97,9 +97,6 @@ io.on('connection', socket => {
     
     // detect if you sent clicked user a message, Msg from the input box and username from the URL
     socket.on('chatMessage', ({ msg, username, recent_clicked_user }) => {
-      console.log(msg)
-      console.log(username)
-      console.log(recent_clicked_user)
 
       const user = findUser(username)
       const clicked_user = findUser(recent_clicked_user)
@@ -113,43 +110,8 @@ io.on('connection', socket => {
       io.to(clicked_user.id).emit('message', msg, username, recent_clicked_user)
 
     })
-
-
-    socket.on('sendMessagetoBoth', value => {
-
-      console.log("YAY")
-      
-      console.log(value)
-
-      // heesu - aa
-      // 0123456789
-      // ban to use "-" in their usernames
-      // find out the index of - then value[0:index-1], value[index+1:value.length]
-      console.log(value.indexOf("-"))
-      console.log(value.substring(0, value.indexOf("-")-1))
-      console.log(value.substring(value.indexOf("-")+2, value.length))
-
-      const user1 = findUser(value.substring(0, value.indexOf("-")-1))
-      const user2 = findUser(value.substring(value.indexOf("-")+2, value.length))
-
-      const user = getCurrentUser(socket.id)
-
-      if(user.username !== user1) {
-        io.to(user.id).emit('username_click_bot', formatMessage('Bot', `Chat with ${user2.username} !`))
-      }
-      else {
-        io.to(user.id).emit('username_click_bot', formatMessage('Bot', `Chat with ${user1.username} !`))
-      }
-
-
-
-
-    })
-    
-    
     
   })
-  
   
   const PORT = process.env.PORT || 3000;
   

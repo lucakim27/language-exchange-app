@@ -16,24 +16,14 @@ var yourchat_list = []
 // your chat, chat content
 var yourchat_array = []
 
-
-// -------------------------------------------------------------------------------------------------------------------------------------------------
-
-
 // Hide input at first
 inputChat.style.visibility = 'hidden'
 
-
 // -------------------------------------------------------------------------------------------------------------------------------------------------
-
 
 
 // Join chatroom
 socket.emit('joinRoom', { username, room, roomname })
-
-
-
-
 
 
 // Get room and users
@@ -51,16 +41,10 @@ socket.on('popupSlide', (name) => {
 // Message from server
 socket.on('message', (msg, userName, recent_clicked_user) => {
 
-
-
-
-  // yourchat_array.push({[userName]: [msg][0], [recent_clicked_user]: ""})
-
   // [ [ [1, 2], [1, "first"], [1, "second"], [2, "third"], [2, "fourth"] ], [ [1, 3], [3, "Yo"], [1, "Hey"] ] ]
   
 
   if (yourchat_array.length == 0) {
-    alert("FIRST TIME-[userName, recent_clicked_user]")
     yourchat_array.push([[userName, recent_clicked_user]])
   }
 
@@ -68,38 +52,32 @@ socket.on('message', (msg, userName, recent_clicked_user) => {
   for (var i=0; i < yourchat_array.length; i++) {
 
     if (yourchat_array[i][0][0] == userName && yourchat_array[i][0][1] == recent_clicked_user || yourchat_array[i][0][0] == recent_clicked_user && yourchat_array[i][0][1] == userName) {
-      alert("Redundant-[userName, msg]")
       yourchat_array[i].push([userName, msg])
       break
     }
     else {
-      alert("NOT Redundant-[userName, recent_clicked_user]")
       yourchat_array.push([[userName, recent_clicked_user]])
       break
     }
 
   }
   
-  console.log(yourchat_array)
-
   // Display DOM!!
+  chatMessages.innerText = ""
 
+  for (var j=0; j < yourchat_array.length; j++) {
 
+    for (var e=0; e < yourchat_array[j].length; e++) {
+      outputMessage(yourchat_array[j][e][0] + ": " + yourchat_array[j][e][1])
+    }
 
-  // outputMessage(msg, username)
+  }
 
   // Automatically Chatmsg scrolls down
   chatMessages.scrollTop = chatMessages.scrollHeight;
 })  
 
 
-
-
-
-
-Array.prototype.forEach.call(radios, function(radio) {
-  radio.addEventListener('change', changeHandler)
-})
 
 
 
@@ -123,76 +101,43 @@ socket.on('Yourchat_users_list_disconnected', name => {
 
 // Your chat DOM!!
 socket.on("Yourchat_users_list", name => {
-
+  
   // adundant check
   if (yourchat_list.includes(name) == false) {
     yourchat_list.push(name)
   }
-
+  
   
   // check Your chat in radio button
   document.getElementById("yourchat").checked = true
   
   // clear userlist DOM
   userList.innerHTML = ""
-
+  
   for(var i=0; i < yourchat_list.length; i++) {
-
+    
     // creating a tag and br tag as a variable
     const a = document.createElement('a')
     const br = document.createElement('br')
-  
+    
     // a tag innerText is username
     a.innerText = yourchat_list[i]
-  
+    
     // a tag sets href attribute
     a.setAttribute('href', '#')
-  
+    
     userList.appendChild(a)
     userList.appendChild(br)
-  }
-    
+  } 
   
 })
-
-
-
-
-
-// Highlight a name of the user that youre talking to
-socket.on('username_click_highlight', (username) => {
-
-
-
-})
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------
 
-
-
-
-
-
-
-
-
-
-
-
+Array.prototype.forEach.call(radios, function(radio) {
+  radio.addEventListener('change', changeHandler)
+})
 
 
 // Reloading directs to the home page
@@ -204,29 +149,6 @@ window.onbeforeunload = function() {
   // necessary to prevent infinite loop, that kills your browser 
   window.onbeforeunload = null
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 // Detect message from input box DOM then emit to the server
@@ -255,24 +177,7 @@ chatForm.addEventListener('submit', (e) => {
 })
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function outputMessage(msg, username) {
+function outputMessage(line) {
 
   // div
   const div = document.createElement('div')
@@ -285,7 +190,7 @@ function outputMessage(msg, username) {
   // p.innerHTML += `<span> (${message.time})</span>`
   // p.innerHTML += `<span>: ${message.text}</span>`
 
-  p.innerText = username + ": " + msg
+  p.innerText = line
 
 
   div.appendChild(p)
@@ -295,16 +200,9 @@ function outputMessage(msg, username) {
 }
 
 
-
-
-
 function outputRoomName(room, username) {
   roomName.innerText = username + " in " + room
 }
-
-
-
-
 
 
 function changeHandler(event, users) {
@@ -345,12 +243,6 @@ function changeHandler(event, users) {
 
   }  
 }
-
-
-
-
-
-
 
 
 function outputLiveUsers(value) {
