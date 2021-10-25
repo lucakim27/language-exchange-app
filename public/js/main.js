@@ -37,69 +37,15 @@ socket.on('popupSlide', (name) => {
 })
 
 
-
 // Message from server
-socket.on('message', (msg, userName, recent_clicked_user) => {
-
-  // [ [ [1, 2], [1, "first"], [1, "second"], [2, "third"], [2, "fourth"] ], [ [1, 3], [3, "Yo"], [1, "Hey"] ] ]
-  
-  if (yourchat_array.length == 0) {
-    yourchat_array.push([[userName, recent_clicked_user]])
-    yourchat_array[0].push([userName, msg])
-  }
-
-  else {
-      for (var i=0; i < yourchat_array.length; i++) {
- 
-        if (yourchat_array[i][0][0] == userName && yourchat_array[i][0][1] == recent_clicked_user || yourchat_array[i][0][0] == recent_clicked_user && yourchat_array[i][0][1] == userName) {
-          yourchat_array[i].push([userName, msg])
-          break
-        }
-        else {
-
-          yourchat_array.push([])
-
-          if (yourchat_array[i+1].length == 0) {
-            yourchat_array[i+1].push([userName, recent_clicked_user])
-          } 
-
-          yourchat_array[i+1].push([userName, msg])
-
-          break
-        }
-
-      }
-
-  }
-
-  
-  // Display DOM!!
-  chatMessages.innerText = ""
-
-  for (var j=0; j < yourchat_array.length; j++) {
-
-    for (var e=0; e < yourchat_array[j].length; e++) {
-      if (yourchat_array[j][0][0] == userName && yourchat_array[j][0][1] == recent_clicked_user || yourchat_array[j][0][0] == recent_clicked_user && yourchat_array[j][0][1] == userName) {
-        outputMessage(yourchat_array[j][e][0] + ": " + yourchat_array[j][e][1])       
-      }
-    }
-
-  }
-
-  console.log(yourchat_array)
-
-  // Automatically Chatmsg scrolls down
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-})  
-
-
-
+socket.on('message', (msg, userName, recentClickedUser) => {
+  storeAndDisplayChat(userName, recentClickedUser, msg)
+})
 
 
 socket.on('DomLiveUsers', value => {
   outputLiveUsers(value)
 })
-
 
 
 // Update your chat user list when user disconnected
@@ -113,7 +59,6 @@ socket.on('Yourchat_users_list_disconnected', name => {
 }) 
 
 
-
 // Your chat DOM!!
 socket.on("Yourchat_users_list", name => {
   
@@ -121,7 +66,6 @@ socket.on("Yourchat_users_list", name => {
   if (yourchat_list.includes(name) == false) {
     yourchat_list.push(name)
   }
-  
   
   // check Your chat in radio button
   document.getElementById("yourchat").checked = true
@@ -196,17 +140,10 @@ function outputMessage(line) {
 
   // div
   const div = document.createElement('div')
-  // div.classList.add('message')
 
-  // p(consisted of username, time, text) appended to div
   const p = document.createElement('p')
-  // p.classList.add('username&time&text')
-  // p.innerText = message.username
-  // p.innerHTML += `<span> (${message.time})</span>`
-  // p.innerHTML += `<span>: ${message.text}</span>`
 
   p.innerText = line
-
 
   div.appendChild(p)
 
@@ -224,6 +161,9 @@ function changeHandler(event, users) {
 
   // when user clicks 'Live users' radio button
   if ( this.value === 'Liveusers' ) {
+
+    // clear userlist DOM
+    chatMessages.innerHTML = ""
     
     // hidden input
     document.getElementById("msg").style.visibility = 'hidden'
@@ -256,22 +196,13 @@ function changeHandler(event, users) {
 
       if (a.addEventListener) {
         a.addEventListener('click', function() {
-
-          alert("Your chat!!!")
-          
-          chatMessages.innerHTML = ""
-
           inputChat.style.visibility = "visible"
-
           socket.emit('username_click', a.innerText)
-
           recent_clicked_user = a.innerText
-
+          storeAndDisplayChat(username, recent_clicked_user, "")
         })
       }
     }
-
-
   }  
 }
 
@@ -308,23 +239,64 @@ function outputLiveUsers(value) {
     // when user clicks username
     if(a.addEventListener){
       a.addEventListener('click', function(){
-
-        alert("Live user!!!")
-
-  
-        // clear Chat box DOM
-        chatMessages.innerHTML = ""
-    
         // enable input
         inputChat.style.visibility = 'visible'
-  
         // emit to the server with username
         socket.emit('username_click', a.innerText)
-
         recent_clicked_user = a.innerText
-  
+        storeAndDisplayChat(username, recent_clicked_user, "")
       })
     }
-    
   })
+}
+
+
+/**
+ * This is the function that stores the chat log correspondingly with username.
+ * ex) [ [ [1, 2], [1, "first"], [1, "second"], [2, "third"], [2, "fourth"] ], [ [1, 3], [3, "Yo"], [1, "Hey"] ] ]
+ * 
+ * @param string userName The username.
+ * @param string recentClickedUser The username whom the user recently clicked.
+ * @param string msg The message that is from input box.
+ */
+function storeAndDisplayChat(userName, recentClickedUser, msg) {
+
+    if (msg == "") {
+    }
+
+    else if (yourchat_array.length == 0) {
+      yourchat_array.push([[userName, recentClickedUser]])
+      yourchat_array[0].push([userName, msg])
+    }
+  
+    else {
+      for (var i=0; i < yourchat_array.length; i++) {
+        if (yourchat_array[i][0][0] == userName && yourchat_array[i][0][1] == recentClickedUser || yourchat_array[i][0][0] == recentClickedUser && yourchat_array[i][0][1] == userName) {
+          yourchat_array[i].push([userName, msg])
+          break
+        }
+        else {
+          yourchat_array.push([])
+          if (yourchat_array[i+1].length == 0) {
+            yourchat_array[i+1].push([userName, recentClickedUser])
+          } 
+          yourchat_array[i+1].push([userName, msg])
+          break
+        }
+      }
+    }
+  
+    // Display DOM!!
+    chatMessages.innerText = ""
+  
+    for (var j=0; j < yourchat_array.length; j++) {
+      for (var e=0; e < yourchat_array[j].length; e++) {
+        if (yourchat_array[j][0][0] == userName && yourchat_array[j][0][1] == recentClickedUser || yourchat_array[j][0][0] == recentClickedUser && yourchat_array[j][0][1] == userName) {
+          outputMessage(yourchat_array[j][e][0] + ": " + yourchat_array[j][e][1])       
+        }
+      }
+    }
+  
+    // Automatically Chatmsg scrolls down
+    chatMessages.scrollTop = chatMessages.scrollHeight
 }

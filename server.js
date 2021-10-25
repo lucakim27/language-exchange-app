@@ -24,10 +24,7 @@ io.on('connection', socket => {
     const user = userJoin(socket.id, username, room)
 
     // Joining a room by the language selection
-    socket.join(user.room)
-
-    // welcome the user
-    
+    socket.join(user.room)    
 
     // Broadcast when an user connects
     socket.broadcast.to(user.room).emit('popupSlide', user.username)
@@ -91,7 +88,6 @@ io.on('connection', socket => {
       // sending a bot message "Chat with clickedUsername !"
       io.to(user1.id).emit('username_click_highlight', clickedUsername)
     
-
     })
     
     
