@@ -18,7 +18,8 @@ div {
 }
 #row {
     /* equal height of the elements inside */
-    display: flex; 
+    display: flex;
+    margin-top: 4%;
 }
 #left-side {
     text-align: center;
