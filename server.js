@@ -2,9 +2,7 @@ const path = require('path')
 const http = require('http')
 const express = require('express')
 const socketio = require('socket.io')
-// ./utils/messages.js
-const formatMessage = require('./utils/messages')
-// ./utils/users.js
+// const formatMessage = require('./utils/messages')
 const { userJoin, getCurrentUser, findUser, userLeave, getRoomUsers  } = require('./utils/users')
 
 const app = express()
