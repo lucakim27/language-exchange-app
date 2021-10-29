@@ -1,12 +1,12 @@
 body {
-    background-color: black;
+    background-color: azure;
 }
 footer {
     position: fixed;
     left: 0;
     bottom: 0;
     width: 100%;
-    background-color: blue;
+    background-color: skyblue;
     color: white;
     text-align: center;
 }
@@ -30,7 +30,7 @@ div {
     transform: translate(-50%, -50%);
 }
 h1 {
-    color: white;
+    color: rgb(0, 0, 0);
     font-size: 50px;
     font-family: 'Brush Script MT';
     text-align: center;

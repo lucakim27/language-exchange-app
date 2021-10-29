@@ -1,5 +1,5 @@
 body {
-    background-color: black;
+    background-color: azure;
     overflow: hidden;
 }
 footer {
@@ -7,14 +7,16 @@ footer {
     left: 0;
     bottom: 0;
     width: 100%;
-    background-color: blue;
+    background-color: skyblue;
     color: white;
     text-align: center;
 }
 div {
-    color: rgb(255, 255, 255);
-    width: 800px;
+    color: rgb(0, 0, 0);
+    width: 1200px;
     margin: 0 auto;
+    /* border-radius: 25px; */
+    /* border: 1px solid blue; */
 }
 #row {
     /* equal height of the elements inside */
@@ -23,28 +25,32 @@ div {
 }
 #left-side {
     text-align: center;
-    border: 1px solid blue;
     overflow: hidden;
+    /* margin-right: 15%; */
+    width: 800px;
+    border: 5px solid skyblue;
+    /* border-radius: 25px; */
 }
 #right-side {
-    border: 1px solid blue;
+    border: 5px solid skyblue;
+    /* border-radius: 25px; */
 }
 .chat-messages {
     font-size: 18px;
     color: black;
-    width: 500px;
-    height: 700px;
+    width: 700px;
+    height: 680px;
     overflow: auto;
     white-space: nowrap; 
     text-overflow: ellipsis;
     max-width: 100%;
     overflow-x: hidden;
-    margin-left: 1%;
-    margin-top: -3%;
+    margin-left: 0.5%;
+    margin-top: 0%;
 }
 #users {
     width: 400px;
-    height: 700px;
+    height: 690px;
     max-width: 100%;
     overflow-x: hidden;
 }
@@ -53,13 +59,15 @@ button {
 }
 .field_set{
     overflow: hidden;
-    border-color: rgb(0, 0, 0);
+    border-color: azure;
     border-style: solid;
 }
 .some-class {
-    /* margin-left: %; */
+    margin-left: 18%;
+    /* text-align: center; */
     float: left;
     clear: none;
+    width: 280px;
 }
 label {
     float: left;
@@ -78,13 +86,14 @@ input[type=radio], input.radio {
     margin-top: 3%;
 }
 a:hover {
-    background-color: blue;
+    border-radius: 25px;
+    background-color: skyblue;
     transition: 0.5s;
-    padding-left: 30px;
+    padding-left: 10px;
     padding-right: 10px;
 }
 a:link {
-    color: white; 
+    color: rgb(0, 0, 0); 
     text-decoration: none;
 }
 .liveusers {
