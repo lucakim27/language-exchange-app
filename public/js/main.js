@@ -139,14 +139,31 @@ chatForm.addEventListener('submit', (e) => {
 
 /**
  * This is a function that appends a div element that contains a message to chat box.
- * @param {String} line A string that contains an username & a context.
+ * @param {String} userName A string that contains an username.
+ * @param {String} msg A string that contains a message.
  */
-function outputMessage(line) {
+function outputMessage(userName, msg) {
   const div = document.createElement('div')
-  const p = document.createElement('p')
-  p.innerText = line
-  div.appendChild(p)
-  document.querySelector('.chat-messages').appendChild(div);
+  div.style.width = "700px"
+  if (msg.length > 40) {
+    div.innerText = userName + ": " + msg.slice(0, 40)
+    const div2 = document.createElement('div')
+    div2.style.width = "700px"
+    div2.innerText = msg.slice(41, msg.length-1)
+    if (username === userName) {
+      div.style.textAlign = "right"
+      div2.style.textAlign = "right"
+    }
+    document.querySelector('.chat-messages').appendChild(div)
+    document.querySelector('.chat-messages').appendChild(div2);
+  }
+  else {
+    div.innerText = userName + ": " + msg
+    if (username === userName) {
+      div.style.textAlign = "right"
+    }  
+    document.querySelector('.chat-messages').appendChild(div);
+  }
 }
 
 
@@ -276,10 +293,10 @@ function storeAndDisplayChat(userName, recentClickedUser, msg) {
       for (var e=0; e < yourchat_array[j].length; e++) {
         if (yourchat_array[j][0][0] == userName && yourchat_array[j][0][1] == recentClickedUser || yourchat_array[j][0][0] == recentClickedUser && yourchat_array[j][0][1] == userName) {
           if (e == 0) {
-            outputMessage("(" + yourchat_array[j][e][0] + ") & (" + yourchat_array[j][e][1] + ")")
+            // outputMessage(yourchat_array[j][e][0], yourchat_array[j][e][1])
           }
           else {
-            outputMessage(yourchat_array[j][e][0] + ": " + yourchat_array[j][e][1])       
+            outputMessage(yourchat_array[j][e][0], yourchat_array[j][e][1])       
           }
         }
       }
