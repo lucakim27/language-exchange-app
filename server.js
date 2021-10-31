@@ -2,8 +2,7 @@ const path = require('path')
 const http = require('http')
 const express = require('express')
 const socketio = require('socket.io')
-// const formatMessage = require('./utils/messages')
-const { userJoin, getCurrentUser, findUser, userLeave, getRoomUsers  } = require('./utils/users')
+const { userJoin, getCurrentUser, findUser, userLeave, getRoomUsers } = require('./utils/users')
 
 const app = express()
 const server = http.createServer(app);
@@ -69,7 +68,7 @@ io.on('connection', socket => {
     socket.on('onLiveUsers', () => {
 
       const user = getCurrentUser(socket.id)
-            
+      
       io.to(user.id).emit('DomLiveUsers', getRoomUsers(user.room))
       
     })

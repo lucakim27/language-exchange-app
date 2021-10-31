@@ -6,15 +6,10 @@ const roomName = document.getElementById('room-name')
 const userList = document.getElementById('users')
 const inputChat = document.getElementById('msg')
 const socket = io()
+const { joinYourchatList, joinYourchatArray, getYourchatList, getYourchatArray, disconnectUser } = require('./utils/chats')
 
 // recent clicked user in live users
 var recent_clicked_user = ""
-
-// your chat, user list
-var yourchat_list = []
-
-// your chat, chat content
-var yourchat_array = []
 
 // Hide input at first
 inputChat.style.visibility = 'hidden'
@@ -50,45 +45,19 @@ socket.on('DomLiveUsers', value => {
 
 // Update your chat user list when user disconnected
 socket.on('Yourchat_users_list_disconnected', name => {
-  if (yourchat_list.includes(name) == true) {
-    const index = yourchat_list.indexOf(name)
-    if (index > -1) {
-      yourchat_list.splice(index, 1)
-    }
-  }
+  disconnectUser(name)
 }) 
 
 
 // Your chat DOM!!
 socket.on("Yourchat_users_list", name => {
-  
   // adundant check
-  if (yourchat_list.includes(name) == false) {
-    yourchat_list.push(name)
+  if (getYourchatList().includes(name) == false) {
+    joinYourchatList(name)
   }
-  
   // check Your chat in radio button
   document.getElementById("yourchat").checked = true
-  
-  // clear userlist DOM
-  userList.innerHTML = ""
-  
-  for(var i=0; i < yourchat_list.length; i++) {
-    
-    // creating a tag and br tag as a variable
-    const a = document.createElement('a')
-    const br = document.createElement('br')
-    
-    // a tag innerText is username
-    a.innerText = yourchat_list[i]
-    
-    // a tag sets href attribute
-    a.setAttribute('href', '#')
-    
-    userList.appendChild(a)
-    userList.appendChild(br)
-  } 
-  
+  yourchat_listDOM()
 })
 
 
@@ -183,36 +152,13 @@ function outputRoomName(room, username) {
 function changeHandler() {
   // when user clicks 'Live users' radio button
   if ( this.value === 'Liveusers' ) {
-    // clear userlist DOM
     chatMessages.innerHTML = ""
-    // hidden input
     document.getElementById("msg").style.visibility = 'hidden'
     socket.emit('onLiveUsers')
   }
   // when user clicks 'Your chat' radio button
   else if ( this.value === 'Yourchat' ) {
-    // clear userlist DOM
-    userList.innerHTML = ""
-    for(var i=0; i < yourchat_list.length; i++) {
-      // creating a tag and br tag as a variable
-      const a = document.createElement('a')
-      const br = document.createElement('br')
-      // a tag innerText is username
-      a.innerText = yourchat_list[i]
-      // a tag sets href attribute
-      a.setAttribute('href', '#')
-      a.setAttribute('class', 'yourchat_a_tag')
-      userList.appendChild(a)
-      userList.appendChild(br)
-      if (a.addEventListener) {
-        a.addEventListener('click', function() {
-          inputChat.style.visibility = "visible"
-          socket.emit('username_click', a.innerText)
-          recent_clicked_user = a.innerText
-          storeAndDisplayChat(username, recent_clicked_user, "")
-        })
-      }
-    }
+    yourchat_listDOM()
   }  
 }
 
@@ -267,7 +213,7 @@ function outputLiveUsers(value) {
 function storeAndDisplayChat(userName, recentClickedUser, msg) {
     if (msg == "") {
     }
-    else if (yourchat_array.length == 0) {
+    else if (getYourchatArray().length == 0) {
       yourchat_array.push([[userName, recentClickedUser]])
       yourchat_array[0].push([userName, msg])
     }
@@ -303,4 +249,29 @@ function storeAndDisplayChat(userName, recentClickedUser, msg) {
     }
     // Automatically Chatmsg scrolls down
     chatMessages.scrollTop = chatMessages.scrollHeight
+}
+
+
+/**
+ * This is a function that displays yourchat user list in DOM.
+ */
+function yourchat_listDOM() {
+  userList.innerHTML = ""
+    for(var i=0; i < getYourchatList().length; i++) {
+      const a = document.createElement('a')
+      const br = document.createElement('br')
+      a.innerText = getYourchatList()[i]
+      a.setAttribute('href', '#')
+      a.setAttribute('class', 'yourchat_a_tag')
+      userList.appendChild(a)
+      userList.appendChild(br)
+      if (a.addEventListener) {
+        a.addEventListener('click', function() {
+          inputChat.style.visibility = "visible"
+          socket.emit('username_click', a.innerText)
+          recent_clicked_user = a.innerText
+          storeAndDisplayChat(username, recent_clicked_user, "")
+        })
+      }
+    }
 }
