@@ -6,10 +6,15 @@ const roomName = document.getElementById('room-name')
 const userList = document.getElementById('users')
 const inputChat = document.getElementById('msg')
 const socket = io()
-const { joinYourchatList, joinYourchatArray, getYourchatList, getYourchatArray, disconnectUser } = require('./utils/chats')
 
 // recent clicked user in live users
 var recent_clicked_user = ""
+
+// your chatting users list
+const yourchat_list = []
+
+// chat content
+const yourchat_array = []
 
 // Hide input at first
 inputChat.style.visibility = 'hidden'
@@ -45,17 +50,20 @@ socket.on('DomLiveUsers', value => {
 
 // Update your chat user list when user disconnected
 socket.on('Yourchat_users_list_disconnected', name => {
-  disconnectUser(name)
+  if (yourchat_list.includes(name) == true) {
+    const index = yourchat_list.indexOf(name)
+    if (index > -1) {
+        yourchat_list.splice(index, 1)
+    }
+  }
 }) 
 
 
 // Your chat DOM!!
 socket.on("Yourchat_users_list", name => {
-  // adundant check
-  if (getYourchatList().includes(name) == false) {
-    joinYourchatList(name)
+  if (yourchat_list.includes(name) == false) {
+    yourchat_list.push(name)
   }
-  // check Your chat in radio button
   document.getElementById("yourchat").checked = true
   yourchat_listDOM()
 })
@@ -211,44 +219,44 @@ function outputLiveUsers(value) {
  * @param {String} msg A message that is from input box.
  */
 function storeAndDisplayChat(userName, recentClickedUser, msg) {
-    if (msg == "") {
+  if (msg == "") {
+  }
+  else if (yourchat_array.length == 0) {
+    yourchat_array.push([[userName, recentClickedUser]])
+    yourchat_array[0].push([userName, msg])
+  }
+  else {
+    for (var i=0; i < yourchat_array.length; i++) {
+      if (yourchat_array[i][0][0] == userName && yourchat_array[i][0][1] == recentClickedUser || yourchat_array[i][0][0] == recentClickedUser && yourchat_array[i][0][1] == userName) {
+        yourchat_array[i].push([userName, msg])
+        break
+      }
+      else {
+        yourchat_array.push([])
+        if (yourchat_array[i+1].length == 0) {
+          yourchat_array[i+1].push([userName, recentClickedUser])
+        } 
+        yourchat_array[i+1].push([userName, msg])
+        break
+      }
     }
-    else if (getYourchatArray().length == 0) {
-      yourchat_array.push([[userName, recentClickedUser]])
-      yourchat_array[0].push([userName, msg])
-    }
-    else {
-      for (var i=0; i < yourchat_array.length; i++) {
-        if (yourchat_array[i][0][0] == userName && yourchat_array[i][0][1] == recentClickedUser || yourchat_array[i][0][0] == recentClickedUser && yourchat_array[i][0][1] == userName) {
-          yourchat_array[i].push([userName, msg])
-          break
+  }
+  // Empties the chat box in DOM
+  chatMessages.innerText = ""
+  for (var j=0; j < yourchat_array.length; j++) {
+    for (var e=0; e < yourchat_array[j].length; e++) {
+      if (yourchat_array[j][0][0] == userName && yourchat_array[j][0][1] == recentClickedUser || yourchat_array[j][0][0] == recentClickedUser && yourchat_array[j][0][1] == userName) {
+        if (e == 0) {
+          // outputMessage(yourchat_array[j][e][0], yourchat_array[j][e][1])
         }
         else {
-          yourchat_array.push([])
-          if (yourchat_array[i+1].length == 0) {
-            yourchat_array[i+1].push([userName, recentClickedUser])
-          } 
-          yourchat_array[i+1].push([userName, msg])
-          break
+          outputMessage(yourchat_array[j][e][0], yourchat_array[j][e][1])       
         }
       }
     }
-    // Empties the chat box in DOM
-    chatMessages.innerText = ""
-    for (var j=0; j < yourchat_array.length; j++) {
-      for (var e=0; e < yourchat_array[j].length; e++) {
-        if (yourchat_array[j][0][0] == userName && yourchat_array[j][0][1] == recentClickedUser || yourchat_array[j][0][0] == recentClickedUser && yourchat_array[j][0][1] == userName) {
-          if (e == 0) {
-            // outputMessage(yourchat_array[j][e][0], yourchat_array[j][e][1])
-          }
-          else {
-            outputMessage(yourchat_array[j][e][0], yourchat_array[j][e][1])       
-          }
-        }
-      }
-    }
-    // Automatically Chatmsg scrolls down
-    chatMessages.scrollTop = chatMessages.scrollHeight
+  }
+  // Automatically Chatmsg scrolls down
+  chatMessages.scrollTop = chatMessages.scrollHeight
 }
 
 
@@ -257,10 +265,10 @@ function storeAndDisplayChat(userName, recentClickedUser, msg) {
  */
 function yourchat_listDOM() {
   userList.innerHTML = ""
-    for(var i=0; i < getYourchatList().length; i++) {
+    for(var i=0; i < yourchat_list.length; i++) {
       const a = document.createElement('a')
       const br = document.createElement('br')
-      a.innerText = getYourchatList()[i]
+      a.innerText = yourchat_list[i]
       a.setAttribute('href', '#')
       a.setAttribute('class', 'yourchat_a_tag')
       userList.appendChild(a)
