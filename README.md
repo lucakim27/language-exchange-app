@@ -28,6 +28,10 @@ git clone https://github.com/lucakim27/Language-Exchange-Live-Chat-Website.git
 ```
 on the terminal
 ```
+npm install
+```
+then
+```
 node server.js
 ```
 on your browser
